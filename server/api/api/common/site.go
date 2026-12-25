@@ -9,7 +9,7 @@ import "github.com/gogf/gf/v2/frame/g"
 
 // HealthReq 健康检查。挂在根路径，不走 /api 前缀。
 type HealthReq struct {
-	g.Meta `path:"/health" method:"get" tags:"基础" summary:"健康检查"`
+	g.Meta `path:"/health" method:"get" tags:"后台基础" summary:"健康检查"`
 }
 
 type HealthRes struct {

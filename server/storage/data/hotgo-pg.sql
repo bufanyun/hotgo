@@ -1196,6 +1196,11 @@ CREATE TABLE IF NOT EXISTS hg_sys_login_log (
     province_id BIGINT,
     city_id BIGINT,
     user_agent VARCHAR(512),
+    url VARCHAR(255),
+    method VARCHAR(16),
+    post_data JSONB,
+    header_data JSONB,
+    error_code INT DEFAULT 0,
     err_msg VARCHAR(1000),
     status SMALLINT NOT NULL DEFAULT 1,
     created_at timestamptz,
@@ -1213,6 +1218,11 @@ COMMENT ON COLUMN hg_sys_login_log.login_ip IS '登录IP';
 COMMENT ON COLUMN hg_sys_login_log.province_id IS '省编码';
 COMMENT ON COLUMN hg_sys_login_log.city_id IS '市编码';
 COMMENT ON COLUMN hg_sys_login_log.user_agent IS 'UA信息';
+COMMENT ON COLUMN hg_sys_login_log.url IS '请求地址';
+COMMENT ON COLUMN hg_sys_login_log.method IS '请求方式';
+COMMENT ON COLUMN hg_sys_login_log.post_data IS 'POST数据';
+COMMENT ON COLUMN hg_sys_login_log.header_data IS '请求头';
+COMMENT ON COLUMN hg_sys_login_log.error_code IS '错误码';
 COMMENT ON COLUMN hg_sys_login_log.err_msg IS '错误提示';
 COMMENT ON COLUMN hg_sys_login_log.status IS '状态';
 COMMENT ON COLUMN hg_sys_login_log.created_at IS '创建时间';
@@ -1491,72 +1501,27 @@ INSERT INTO hg_admin_member (
     pid, level, tree, invite_code, cash, last_active_at, remark, status,
     created_at, updated_at
 ) VALUES
-      (1, 100, 1, '孟帅', 'admin', 'a7c588fffeb2c1d99b29879d7fe97c78', '6541561', '',
-       88.00, 99289.78, 'https://gmycos.facms.cn/hotgo/attachment/2023-02-09/cqdq8er9nfkchdopav.png',
-       1, '133814250', '133814250@qq.com', '15303830571', '2016-04-16', 410172, '莲花街001号',
+      (1, 100, 1, '管理员', 'admin', 'a7c588fffeb2c1d99b29879d7fe97c78', '6541561', '',
+       0.00, 0.00, '',
+       3, '', '', '', NULL, 0, '',
        0, 1, '', '111',
-       '{"name": "孟帅", "account": "15303830571", "payeeCode": "https://gmycos.facms.cn/hotgo/attachment/2023-02-09/cqdq8mqal5isvcb58g.jpg"}',
-       '2024-08-27 19:02:49', NULL, 1,
-       '2021-02-12 17:59:45', '2024-08-27 19:02:49'),
-
-      (3, 100, 2, '测试管理员', 'test', 'a7c588fffeb2c1d99b29879d7fe97c78', '6541561', '',
-       0.00, 4.00, '', 1, '', 'c@qq.cc', '15303888888', '2016-04-13', 371100, '大潮街道666号',
-       1, 2, 'tr_1 ', '222', NULL,
-       '2024-04-24 11:47:48', '', 1,
-       '2022-02-11 17:59:45', '2024-04-24 11:47:48'),
-
-      (8, 102, 200, '阿萌', 'ameng', '382df3b083a27886edb94e669a857c33', 'hfuUEb', '',
-       11.00, 4.22, '', 2, '', '', '', NULL, 0, '',
-       1, 2, 'tr_1 ', '333', NULL,
-       '2024-04-16 18:56:00', '', 1,
-       '2023-02-03 17:34:31', '2024-04-16 18:56:00'),
-
-      (9, 100, 206, '黄敏', 'test_finance', '151f5f6bb8b223fc7b589a32effb6f91', 'FhShzw', '',
-       0.00, 0.00, 'https://gmycos.facms.cn/hotgo/attachment/2023-02-09/cqdq8er9nfkchdopav.png',
-       1, '', '', '', NULL, 0, '',
-       1, 2, 'tr_1 ', '5jZUI3uWLfcj', NULL,
-       NULL, '', 1,
-       '2023-08-02 11:30:45', '2023-08-02 11:31:09'),
-
-      (11, 111, 209, '刘芳', 'abai', '5787c7a121190011fac8376b1d3e0396', 'puUFvx', '',
-       0.00, 0.00, 'https://gmycos.facms.cn/hotgo/attachment/2023-02-09/cqdq8er9nfkchdopav.png',
-       1, '', '', '', NULL, 0, '',
-       8, 3, 'tr_1 tr_8 ', 'SH5akjqInb2p', NULL,
-       '2024-04-16 18:56:02', '', 1,
-       '2023-08-02 14:24:50', '2024-04-16 18:56:02'),
-
-      (12, 110, 210, '李明', 'asong', '18d1e667e2e756c03186ff6d33b18fd4', 'ONYhgf', '',
-       1.00, 0.00, 'https://gmycos.facms.cn/hotgo/attachment/2023-02-09/cqdq8er9nfkchdopav.png',
-       1, '', '', '', NULL, 0, '',
-       11, 4, 'tr_1 tr_8 tr_11 ', 'pHffclXhgeg9', NULL,
-       '2024-04-23 18:05:03', '', 1,
-       '2023-08-02 14:50:49', '2024-07-21 21:49:46'),
-
-      (13, 110, 210, '', 'user123', 'a67ec13a65125a6b2566c4229c6c496a', 'auQwMY', '',
-       0.00, 1.00, 'https://gmycos.facms.cn/hotgo/attachment/2023-02-09/cqdq8er9nfkchdopav.png',
-       1, '', '', '', NULL, 0, '',
-       1, 2, 'tr_1 ', 'bpZPxskFMBra', NULL,
-       '2024-04-12 11:52:31', '', 1,
-       '2024-04-12 10:50:46', '2024-07-21 21:49:40');
+       NULL,
+       NULL, '首次登录后请立即修改密码', 1,
+       '2021-02-12 17:59:45', '2024-08-27 19:02:49');
 
 --
 -- 转存表中的数据 `hg_admin_member_post`
 --
 
 INSERT INTO hg_admin_member_post (member_id, post_id) VALUES
-    (3, 4),
-    (8, 2),
-    (9, 4),
-    (10, 4),
-    (11, 4);
+    (1, 1);
 
 --
 -- 转存表中的数据 `hg_admin_member_role`
 --
 
 INSERT INTO hg_admin_member_role (member_id, role_id) VALUES
-    (1, 1),
-    (2, 2);
+    (1, 1);
 
 -- 插入 hg_admin_menu 表数据
 INSERT INTO hg_admin_menu (
@@ -1706,7 +1671,7 @@ INSERT INTO hg_admin_menu (
        '', 1, '2023-11-13 15:16:58', '2022-09-18 21:23:36'),
 
       (2092, 2090, 2, 'tr_2090 ', '服务监控', 'monitor_serve_monitor', 'serve_monitor', '', 2, '',
-       '', '', '/monitor/serve-monitor/index', 1, '',
+       '/monitor/runInfo,/monitor/trends', '', '/monitor/serve-monitor/index', 1, '',
        0, 0, '', 0, 0, 0, 10,
        '', 1, '2023-11-13 15:16:58', '2022-09-18 21:23:36'),
 
@@ -2265,7 +2230,7 @@ INSERT INTO hg_admin_menu (
       (2338, 2228, 3, 'tr_2227 tr_2228 ', '组件示例', 'hgexample_comp', 'hgexample_comp', '', 2, '', '/hgexample/comp/importExcel', '', '/addons/hgexample/comp/index', 1, '', 0, 0, '', 0, 0, 0, 1000, '', 1, '2024-04-13 23:55:45', '2022-09-14 20:07:04'),
       (2366, 2097, 2, 'tr_2097 ', '生成演示', 'generateDemo', 'generateDemo', '', 2, '', '', '', 'ParentLayout', 1, '', 0, 2, '', 0, 0, 0, 1000, '', 1, '2024-04-08 10:10:51', '2024-04-08 10:10:51'),
       (2367, 2366, 3, 'tr_2097 tr_2366 ', 'CURD列表', 'curdDemo', '/curdDemo', '', 1, '/develop/generateDemo/curdDemo/index', '', '', 'ParentLayout', 1, '', 0, 0, '', 0, 0, 0, 10, '', 1, '2024-04-08 10:13:26', '2024-04-08 10:13:26'),
-      (2368, 2367, 4, 'tr_2097 tr_2366 tr_2367 ', 'CUDR列表列表', 'curdDemoIndex', 'index', '', 2, '', '/curdDemo/list', '', '/curdDemo/index', 1, 'curdDemo', 0, 0, '', 0, 1, 0, 10, '', 1, '2024-04-08 10:13:26', '2024-04-08 10:13:26'),
+      (2368, 2367, 4, 'tr_2097 tr_2366 tr_2367 ', 'CURD演示列表', 'curdDemoIndex', 'index', '', 2, '', '/curdDemo/list', '', '/curdDemo/index', 1, 'curdDemo', 0, 0, '', 0, 1, 0, 10, '', 1, '2024-04-08 10:13:26', '2024-04-08 10:13:26'),
       (2369, 2368, 5, 'tr_2097 tr_2366 tr_2367 tr_2368 ', 'CUDR列表详情', 'curdDemoView', '', '', 3, '', '/curdDemo/view', '', '', 1, '', 0, 0, '', 0, 1, 0, 10, '', 1, '2024-04-08 10:13:26', '2024-04-08 10:13:26'),
       (2370, 2368, 5, 'tr_2097 tr_2366 tr_2367 tr_2368 ', '编辑/新增CUDR列表', 'curdDemoEdit', '', '', 3, '', '/curdDemo/edit', '', '', 1, '', 0, 0, '', 0, 1, 0, 20, '', 1, '2024-04-08 10:13:26', '2024-04-08 10:13:26'),
       (2371, 2370, 6, 'tr_2097 tr_2366 tr_2367 tr_2368 tr_2370 ', '获取CUDR列表最大排序', 'curdDemoMaxSort', '', '', 3, '', '/curdDemo/maxSort', '', '', 1, '', 0, 0, '', 0, 0, 0, 30, '', 1, '2024-04-08 10:13:26', '2024-04-08 10:13:26'),
@@ -2926,9 +2891,9 @@ INSERT INTO hg_sys_config (id, "group", name, type, key, value, default_value, s
     (17, 'smtp', '管理员邮箱', 'string', 'smtpAdminMailbox', '133814250@qq.com', '133814250@qq.com', 140, '', 1, 1, '2021-01-30 13:27:43', '2023-02-04 16:59:13'),
     (28, 'upload', '上传驱动', 'string', 'uploadDrive', 'local', '', 300, 'local：本地;ucloud：ucloud;腾讯云:cos', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
     (29, 'upload', '上传图片大小限制', 'int', 'uploadImageSize', '1', '2', 310, '单位：MB', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
-    (30, 'upload', '上传图片类型限制', 'string', 'uploadImageType', 'jpg,jpeg,gif,npm,png,svg', 'jpg,jpeg,gif,npm,png,svg', 320, '图片上传后缀类型限制', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
+    (30, 'upload', '上传图片类型限制', 'string', 'uploadImageType', 'jpg,jpeg,gif,npm,png', 'jpg,jpeg,gif,npm,png', 320, '图片上传后缀类型限制', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
     (31, 'upload', '上传文件大小限制', 'int', 'uploadFileSize', '1000', '10', 330, '单位：MB', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
-    (32, 'upload', '上传文件类型限制', 'string', 'uploadFileType', 'doc,docx,pdf,zip,tar,xls,xlsx,rar,jpg,jpeg,gif,npm,png,svg', 'doc,docx,zip,xls,xlsx,rar,jpg,jpeg,gif,npm,png,svg', 340, '文件上传后缀类型限制', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
+    (32, 'upload', '上传文件类型限制', 'string', 'uploadFileType', 'doc,docx,pdf,zip,tar,xls,xlsx,rar,jpg,jpeg,gif,npm,png', 'doc,docx,zip,xls,xlsx,rar,jpg,jpeg,gif,npm,png', 340, '文件上传后缀类型限制', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
     (33, 'upload', '本地存储路径', 'string', 'uploadLocalPath', 'attachment/', 'attachment/', 350, '对外访问的相对路径', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
     (34, 'upload', 'UCloud存储路径', 'string', 'uploadUCloudPath', 'hotgo/attachment/', 'hotgo/attachment/', 360, 'UC对象存储中的相对路径', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),
     (35, 'upload', 'UCloud公钥', 'string', 'uploadUCloudPublicKey', '', '', 370, '获取地址：https://console.ucloud.cn/ufile/token', 1, 1, '2021-01-30 13:27:43', '2024-02-28 16:56:35'),

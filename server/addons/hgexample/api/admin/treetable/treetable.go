@@ -13,7 +13,7 @@ import (
 
 // ListReq 查询列表
 type ListReq struct {
-	g.Meta `path:"/treeTable/list" method:"get" tags:"树形表格例子" summary:"获取表格列表"`
+	g.Meta `path:"/treeTable/list" method:"get" tags:"功能案例" summary:"获取树表例子列表"`
 	sysin.TreeTableListInp
 }
 
@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ExportReq 导出列表
 type ExportReq struct {
-	g.Meta `path:"/treeTable/export" method:"get" tags:"树形表格例子" summary:"导出表格列表"`
+	g.Meta `path:"/treeTable/export" method:"post" tags:"功能案例" summary:"导出树表例子列表"`
 	sysin.TableListInp
 }
 
@@ -32,7 +32,7 @@ type ExportRes struct{}
 
 // ViewReq 获取信息
 type ViewReq struct {
-	g.Meta `path:"/treeTable/view" method:"get" tags:"树形表格例子" summary:"获取指定信息"`
+	g.Meta `path:"/treeTable/view" method:"get" tags:"功能案例" summary:"获取树表例子详情"`
 	sysin.TableViewInp
 }
 
@@ -42,7 +42,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增
 type EditReq struct {
-	g.Meta `path:"/treeTable/edit" method:"post" tags:"树形表格例子" summary:"修改/新增表格"`
+	g.Meta `path:"/treeTable/edit" method:"post" tags:"功能案例" summary:"修改/新增树表例子"`
 	sysin.TableEditInp
 }
 
@@ -50,7 +50,7 @@ type EditRes struct{}
 
 // DeleteReq 删除
 type DeleteReq struct {
-	g.Meta `path:"/treeTable/delete" method:"post" tags:"树形表格例子" summary:"删除表格"`
+	g.Meta `path:"/treeTable/delete" method:"post" tags:"功能案例" summary:"删除树表例子"`
 	sysin.TableDeleteInp
 }
 
@@ -58,7 +58,7 @@ type DeleteRes struct{}
 
 // MaxSortReq 最大排序
 type MaxSortReq struct {
-	g.Meta `path:"/treeTable/maxSort" method:"get" tags:"树形表格例子" summary:"表格最大排序"`
+	g.Meta `path:"/treeTable/maxSort" method:"get" tags:"功能案例" summary:"树表例子最大排序"`
 	sysin.TableMaxSortInp
 }
 
@@ -68,7 +68,7 @@ type MaxSortRes struct {
 
 // StatusReq 更新状态
 type StatusReq struct {
-	g.Meta `path:"/treeTable/status" method:"post" tags:"树形表格例子" summary:"更新表格状态"`
+	g.Meta `path:"/treeTable/status" method:"post" tags:"功能案例" summary:"更新树表例子状态"`
 	sysin.TableStatusInp
 }
 
@@ -76,7 +76,7 @@ type StatusRes struct{}
 
 // SwitchReq 更新开关状态
 type SwitchReq struct {
-	g.Meta `path:"/treeTable/switch" method:"post" tags:"树形表格例子" summary:"更新表格状态"`
+	g.Meta `path:"/treeTable/switch" method:"post" tags:"功能案例" summary:"更新树表例子开关"`
 	sysin.TableSwitchInp
 }
 
@@ -84,7 +84,7 @@ type SwitchRes struct{}
 
 // SelectReq 树形选项
 type SelectReq struct {
-	g.Meta `path:"/treeTable/select" method:"get" tags:"树形表格例子" summary:"树形选项"`
+	g.Meta `path:"/treeTable/select" method:"get" tags:"功能案例" summary:"获取树表例子选项"`
 }
 
 type SelectRes struct {

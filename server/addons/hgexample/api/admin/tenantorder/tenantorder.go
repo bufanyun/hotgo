@@ -15,7 +15,7 @@ import (
 
 // ListReq 查询多租户功能演示列表
 type ListReq struct {
-	g.Meta `path:"/tenantOrder/list" method:"get" tags:"多租户功能演示" summary:"获取多租户功能演示列表"`
+	g.Meta `path:"/tenantOrder/list" method:"get" tags:"功能案例" summary:"获取多租户功能演示列表"`
 	sysin.TenantOrderListInp
 }
 
@@ -26,7 +26,7 @@ type ListRes struct {
 
 // ExportReq 导出多租户功能演示列表
 type ExportReq struct {
-	g.Meta `path:"/tenantOrder/export" method:"get" tags:"多租户功能演示" summary:"导出多租户功能演示列表"`
+	g.Meta `path:"/tenantOrder/export" method:"post" tags:"功能案例" summary:"导出多租户功能演示列表"`
 	sysin.TenantOrderListInp
 }
 
@@ -34,7 +34,7 @@ type ExportRes struct{}
 
 // ViewReq 获取多租户功能演示指定信息
 type ViewReq struct {
-	g.Meta `path:"/tenantOrder/view" method:"get" tags:"多租户功能演示" summary:"获取多租户功能演示指定信息"`
+	g.Meta `path:"/tenantOrder/view" method:"get" tags:"功能案例" summary:"获取多租户功能演示指定信息"`
 	sysin.TenantOrderViewInp
 }
 
@@ -44,7 +44,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增多租户功能演示
 type EditReq struct {
-	g.Meta `path:"/tenantOrder/edit" method:"post" tags:"多租户功能演示" summary:"修改/新增多租户功能演示"`
+	g.Meta `path:"/tenantOrder/edit" method:"post" tags:"功能案例" summary:"修改/新增多租户功能演示"`
 	sysin.TenantOrderEditInp
 }
 
@@ -52,7 +52,7 @@ type EditRes struct{}
 
 // DeleteReq 删除多租户功能演示
 type DeleteReq struct {
-	g.Meta `path:"/tenantOrder/delete" method:"post" tags:"多租户功能演示" summary:"删除多租户功能演示"`
+	g.Meta `path:"/tenantOrder/delete" method:"post" tags:"功能案例" summary:"删除多租户功能演示"`
 	sysin.TenantOrderDeleteInp
 }
 

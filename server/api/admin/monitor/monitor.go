@@ -14,7 +14,7 @@ import (
 
 // UserOfflineReq 下线用户
 type UserOfflineReq struct {
-	g.Meta `path:"/monitor/userOffline" method:"post" tags:"在线用户" summary:"下线用户"`
+	g.Meta `path:"/monitor/userOffline" method:"post" tags:"在线监控" summary:"下线用户"`
 	Id     string `json:"id" v:"required#SID不能为空" description:"SID"`
 }
 
@@ -22,7 +22,7 @@ type UserOfflineRes struct{}
 
 // UserOnlineListReq 获取在线用户列表
 type UserOnlineListReq struct {
-	g.Meta `path:"/monitor/userOnlineList" method:"get" tags:"在线用户" summary:"获取在线用户列表"`
+	g.Meta `path:"/monitor/userOnlineList" method:"get" tags:"在线监控" summary:"获取在线用户列表"`
 	form.PageReq
 	UserId    int64         `json:"userId"      description:"用户ID"`
 	Username  string        `json:"username"    description:"用户名"`
@@ -50,7 +50,7 @@ type UserOnlineModel struct {
 
 // NetOnlineListReq 获取在线服务列表
 type NetOnlineListReq struct {
-	g.Meta `path:"/monitor/netOnlineList" method:"get" tags:"在线服务" summary:"获取在线服务列表"`
+	g.Meta `path:"/monitor/netOnlineList" method:"get" tags:"在线监控" summary:"获取在线服务列表"`
 	form.PageReq
 	Name      string        `json:"name"        description:"应用名称"`
 	Group     string        `json:"group"       description:"分组"`
@@ -83,7 +83,7 @@ type NetOnlineModel struct {
 
 // NetOptionReq 获取服务选项
 type NetOptionReq struct {
-	g.Meta `path:"/monitor/netOption" method:"get" tags:"在线服务" summary:"获取服务选项"`
+	g.Meta `path:"/monitor/netOption" method:"get" tags:"在线监控" summary:"获取服务选项"`
 }
 
 type NetOptionRes struct {
@@ -99,7 +99,7 @@ type RouteSelect struct {
 
 // NetOfflineReq 下线服务
 type NetOfflineReq struct {
-	g.Meta `path:"/monitor/netOffline" method:"post" tags:"在线服务" summary:"下线服务"`
+	g.Meta `path:"/monitor/netOffline" method:"post" tags:"在线监控" summary:"下线服务"`
 	Id     int64 `json:"id" v:"required#连接ID不能为空" description:"连接ID"`
 }
 

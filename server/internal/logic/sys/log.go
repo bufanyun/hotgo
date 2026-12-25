@@ -208,12 +208,7 @@ func (s *sSysLog) AnalysisLog(ctx context.Context) entity.SysLog {
 	if postData.IsNil() || len(postData.Map()) == 0 {
 		postData = gjson.New(consts.NilJsonToString)
 	} else {
-		// 隐藏明文显示的密码
-		for k := range postData.Map() {
-			if gstr.ContainsI(k, "password") {
-				postData.MustSet(k, "******")
-			}
-		}
+		s.HideSensitiveLogFields(postData)
 	}
 
 	// 当前登录用户
@@ -265,6 +260,26 @@ func (s *sSysLog) AnalysisLog(ctx context.Context) entity.SysLog {
 	return data
 }
 
+// HideSensitiveLogFields 隐藏日志中的密码、手机号、验证码等敏感字段
+func (s *sSysLog) HideSensitiveLogFields(data *gjson.Json) {
+	if data == nil || data.IsNil() {
+		return
+	}
+	keys := []string{"password", "passwd", "pwd", "mobile", "phone", "email", "token", "secret", "salt", "idcard", "id_card", "bank", "authorization", "captcha"}
+	for k := range data.Map() {
+		if gstr.Equal(k, "code") {
+			data.MustSet(k, "******")
+			continue
+		}
+		for _, key := range keys {
+			if gstr.ContainsI(k, key) {
+				data.MustSet(k, "******")
+				break
+			}
+		}
+	}
+}
+
 // SimplifyHeaderParams 过滤掉请求头中的大参数
 func (s *sSysLog) SimplifyHeaderParams(data *gjson.Json) *gjson.Json {
 	if data == nil || data.IsNil() {
@@ -277,25 +292,14 @@ func (s *sSysLog) SimplifyHeaderParams(data *gjson.Json) *gjson.Json {
 	data.MustRemove("authorization")
 	data.MustRemove("Cookie")
 	data.MustRemove("cookie")
+	data.MustRemove("Sec-WebSocket-Protocol")
+	data.MustRemove("sec-websocket-protocol")
 	return data
 }
 
 // View 获取指定请求日志信息
 func (s *sSysLog) View(ctx context.Context, in *sysin.LogViewInp) (res *sysin.LogViewModel, err error) {
-	mod := s.Model(ctx)
-
-	count, err := service.SysLoginLog().Model(ctx).
-		LeftJoinOnFields(dao.SysLog.Table(), dao.SysLoginLog.Columns().ReqId, "=", dao.SysLog.Columns().ReqId).
-		WherePrefix(dao.SysLog.Table(), dao.SysLog.Columns().Id, in.Id).Count()
-	if err != nil {
-		return nil, err
-	}
-
-	if count > 0 {
-		mod = dao.SysLog.Ctx(ctx)
-	}
-
-	if err = mod.Hook(hook.CityLabel).WherePri(in.Id).Scan(&res); err != nil {
+	if err = s.Model(ctx).Hook(hook.CityLabel).WherePri(in.Id).Scan(&res); err != nil {
 		err = gerror.Wrap(err, consts.ErrorORM)
 		return
 	}

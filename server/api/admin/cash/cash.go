@@ -13,7 +13,7 @@ import (
 
 // ListReq 查询列表
 type ListReq struct {
-	g.Meta `path:"/cash/list" method:"get" tags:"提现" summary:"获取提现列表"`
+	g.Meta `path:"/cash/list" method:"get" tags:"提现管理" summary:"获取提现列表"`
 	adminin.CashListInp
 }
 
@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ViewReq 获取指定信息
 type ViewReq struct {
-	g.Meta `path:"/cash/view" method:"get" tags:"提现" summary:"获取指定信息"`
+	g.Meta `path:"/cash/view" method:"get" tags:"提现管理" summary:"获取提现详情"`
 	adminin.CashViewInp
 }
 
@@ -34,7 +34,7 @@ type ViewRes struct {
 
 // ApplyReq 申请提现
 type ApplyReq struct {
-	g.Meta `path:"/cash/apply" method:"post" tags:"提现" summary:"申请提现"`
+	g.Meta `path:"/cash/apply" method:"post" tags:"提现管理" summary:"申请提现"`
 	Money  float64 `json:"money"     description:"提现金额"`
 }
 
@@ -42,7 +42,7 @@ type ApplyRes struct{}
 
 // PaymentReq 提现打款处理
 type PaymentReq struct {
-	g.Meta `path:"/cash/payment" method:"post" tags:"提现" summary:"提现打款处理"`
+	g.Meta `path:"/cash/payment" method:"post" tags:"提现管理" summary:"提现打款处理"`
 	adminin.CashPaymentInp
 }
 

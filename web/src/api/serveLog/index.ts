@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取服务日志列表
 export function List(params) {
@@ -29,5 +29,5 @@ export function View(params) {
 
 // 导出服务日志
 export function Export(params) {
-  jumpExport('/serveLog/export', params);
+  return postExport('/serveLog/export', params);
 }

@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ViewReq 获取信息
 type ViewReq struct {
-	g.Meta `path:"/blacklist/view" method:"get" tags:"黑名单" summary:"获取指定信息"`
+	g.Meta `path:"/blacklist/view" method:"get" tags:"黑名单" summary:"获取黑名单详情"`
 	sysin.BlacklistViewInp
 }
 

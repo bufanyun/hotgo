@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取交易退款列表
 export function List(params) {
@@ -11,5 +11,5 @@ export function List(params) {
 
 // 导出交易退款
 export function Export(params) {
-  jumpExport('/payRefund/export', params);
+  return postExport('/payRefund/export', params);
 }

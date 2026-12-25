@@ -297,11 +297,11 @@ func parseToken(ctx context.Context, header string) (*Claims, error) {
 // GetAuthorization 获取authorization
 func GetAuthorization(r *ghttp.Request) string {
 	// 默认从请求头获取
-	var authorization = r.Header.Get("Authorization")
+	authorization := r.Header.Get("Authorization")
 
-	// 如果请求头不存在则从get参数获取
+	// 浏览器 WebSocket 无法自定义 Authorization，握手时通过 Sec-WebSocket-Protocol 传递 token
 	if authorization == "" {
-		return r.Get("authorization").String()
+		authorization = r.Header.Get("Sec-WebSocket-Protocol")
 	}
 	return gstr.Replace(authorization, "Bearer ", "")
 }

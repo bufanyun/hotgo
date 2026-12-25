@@ -57,7 +57,12 @@
               </template>
               批量删除
             </n-button>
-            <n-button type="primary" @click="handleExport" class="min-left-space">
+            <n-button
+              type="primary"
+              @click="handleExport"
+              class="min-left-space"
+              :loading="exportLoading"
+            >
               <template #icon>
                 <n-icon>
                   <ExportOutlined />
@@ -104,6 +109,7 @@
   const dialog = useDialog();
   const message = useMessage();
   const searchFormRef = ref<any>();
+  const exportLoading = ref(false);
   const batchDeleteDisabled = ref(true);
   const checkedIds = ref([]);
   const showModal = ref(false);
@@ -227,9 +233,14 @@
     });
   }
 
-  function handleExport() {
-    message.loading('正在导出列表...', { duration: 1200 });
-    Export(searchFormRef.value?.formModel);
+  async function handleExport() {
+    exportLoading.value = true;
+    try {
+      await Export(searchFormRef.value?.formModel);
+    } catch {
+    } finally {
+      exportLoading.value = false;
+    }
   }
 
   function handleStatus(record: Recordable, status: number) {

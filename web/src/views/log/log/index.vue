@@ -35,6 +35,7 @@
         </template>
       </BasicTable>
     </n-card>
+    <View ref="viewRef" />
   </div>
 </template>
 
@@ -45,15 +46,15 @@
   import { BasicForm, useForm } from '@/components/Form/index';
   import { getLogList, Delete } from '@/api/log/log';
   import { columns } from './columns';
-  import { useRouter } from 'vue-router';
   import { DeleteOutlined } from '@vicons/antd';
   import { adaTableScrollX } from '@/utils/hotgo';
   import { loadOptions, schemas } from './model';
+  import View from './view.vue';
 
   const dialog = useDialog();
   const batchDeleteDisabled = ref(true);
   const checkedIds = ref([]);
-  const router = useRouter();
+  const viewRef = ref();
   const message = useMessage();
   const actionRef = ref();
   const formParams = ref({});
@@ -135,7 +136,7 @@
   }
 
   function handleEdit(record: Recordable) {
-    router.push({ name: 'log_view', params: { id: record.id } });
+    viewRef.value?.openModal(record.id);
   }
 
   function handleSubmit(values: Recordable) {

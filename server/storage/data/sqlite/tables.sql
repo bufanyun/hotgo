@@ -525,6 +525,11 @@ CREATE TABLE IF NOT EXISTS "hg_sys_login_log" (           -- 系统_登录日志
   `province_id` INTEGER DEFAULT NULL,                     -- 省编码
   `city_id` INTEGER DEFAULT NULL,                         -- 市编码
   `user_agent` TEXT DEFAULT NULL,                         -- UA信息
+  `url` TEXT DEFAULT NULL,                                -- 请求地址
+  `method` TEXT DEFAULT NULL,                             -- 请求方式
+  `post_data` TEXT,                                       -- POST数据
+  `header_data` TEXT,                                     -- 请求头
+  `error_code` INTEGER DEFAULT 0,                         -- 错误码
   `err_msg` TEXT DEFAULT NULL,                            -- 错误提示
   `status` INTEGER NOT NULL DEFAULT 1,                    -- 状态
   `created_at` datetime DEFAULT NULL,                     -- 创建时间

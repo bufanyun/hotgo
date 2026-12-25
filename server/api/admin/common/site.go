@@ -60,7 +60,7 @@ type MobileLoginRes struct {
 
 // SiteConfigReq 获取配置
 type SiteConfigReq struct {
-	g.Meta `path:"/site/config" method:"get" tags:"后台基础" summary:"获取配置"`
+	g.Meta `path:"/site/config" method:"get" tags:"后台基础" summary:"获取站点配置"`
 }
 
 type SiteConfigRes struct {
@@ -84,7 +84,7 @@ type SiteLoginConfigRes struct {
 
 // SitePingReq ping
 type SitePingReq struct {
-	g.Meta `path:"/site/ping" method:"get" tags:"后台基础" summary:"ping"`
+	g.Meta `path:"/site/ping" method:"get" tags:"后台基础" summary:"连通检测"`
 }
 
 type SitePingRes struct{}

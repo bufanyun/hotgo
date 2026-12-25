@@ -19,7 +19,6 @@ import (
 	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/net/ghttp"
-	"github.com/gogf/gf/v2/text/gstr"
 	"github.com/gogf/gf/v2/util/gconv"
 	"github.com/kayon/iploc"
 )
@@ -174,7 +173,8 @@ func GetPublicIP(ctx context.Context) (ip string, err error) {
 }
 
 func GetPublicIP2() (ip string, err error) {
-	response, err := http.Get(dyndns)
+	client := &http.Client{Timeout: 10 * time.Second}
+	response, err := client.Get(dyndns)
 	if err != nil {
 		return
 	}
@@ -210,23 +210,13 @@ func GetLocalIP() (ip string, err error) {
 	return
 }
 
-// GetClientIp 获取客户端IP
+// GetClientIp 获取客户端IP。优先使用反向代理覆盖写入的 X-Real-IP，否则走 GoFrame 默认解析。
 func GetClientIp(r *ghttp.Request) string {
 	if r == nil {
 		return ""
 	}
-	ip := r.Header.Get("X-Forwarded-For")
-	if ip == "" {
-		ip = r.GetClientIp()
+	if realIp := strings.TrimSpace(r.Header.Get("X-Real-IP")); net.ParseIP(realIp) != nil {
+		return realIp
 	}
-
-	// 兼容部分云厂商CDN，如果存在多个，默认取第一个
-	if gstr.Contains(ip, ",") {
-		ip = gstr.StrTillEx(ip, ",")
-	}
-
-	if gstr.Contains(ip, ", ") {
-		ip = gstr.StrTillEx(ip, ", ")
-	}
-	return ip
+	return r.GetClientIp()
 }

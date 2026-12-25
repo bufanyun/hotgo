@@ -161,6 +161,7 @@
   import { useRouter, useRoute } from 'vue-router';
   import { useSendCode } from '@/hooks/common';
   import { adaModalWidth } from '@/utils/hotgo';
+  import { aesEcb } from '@/utils/encrypt';
   import {
     updateMemberPwd,
     updateMemberMobile,
@@ -198,8 +199,8 @@
     formRef.value.validate((errors) => {
       if (!errors) {
         updateMemberPwd({
-          oldPassword: formValue.value.oldPassword,
-          newPassword: formValue.value.newPassword,
+          oldPassword: aesEcb.encrypt(formValue.value.oldPassword),
+          newPassword: aesEcb.encrypt(formValue.value.newPassword),
         })
           .then((_res) => {
             message.success('更新成功');

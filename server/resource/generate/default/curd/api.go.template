@@ -27,7 +27,7 @@ type ListRes struct {
 @{ if eq .options.Step.HasExport true }
 // ExportReq 导出@{.tableComment}列表
 type ExportReq struct {
-	g.Meta `path:"/@{.varName | LcFirst}/export" method:"get" tags:"@{.tableComment}" summary:"导出@{.tableComment}列表"`
+	g.Meta `path:"/@{.varName | LcFirst}/export" method:"post" tags:"@{.tableComment}" summary:"导出@{.tableComment}列表"`
 	@{.templateGroup}in.@{.varName}ListInp
 }
 

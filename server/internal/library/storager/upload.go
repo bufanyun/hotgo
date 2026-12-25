@@ -272,6 +272,10 @@ func CheckMultipart(ctx context.Context, in *CheckMultipartParams) (res *CheckMu
 		err = gerror.New("文件md5值格式不正确")
 		return
 	}
+	if in.ShardCount < 1 || in.ShardCount > 5000 {
+		err = gerror.New("分片数量无效")
+		return
+	}
 
 	res = new(CheckMultipartModel)
 
@@ -404,6 +408,11 @@ func UploadPart(ctx context.Context, in *UploadPartParams) (res *UploadPartModel
 	}
 	// 后续驱动拼路径只用事件里记录的 md5
 	in.Md5 = in.mp.Meta.Md5
+
+	if in.Index < 1 || in.Index > in.mp.ShardCount {
+		err = gerror.New("分片索引无效")
+		return
+	}
 
 	if validate.InSlice(in.mp.UploadedIndex, in.Index) {
 		err = gerror.New("该分片已上传过了")

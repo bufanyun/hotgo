@@ -80,6 +80,27 @@
         </n-input>
       </n-form-item>
 
+      <n-form-item path="imageCode">
+        <n-input-group>
+          <n-input
+            :style="{ width: '100%' }"
+            placeholder="图形验证码"
+            v-model:value="formMobile.imageCode"
+          >
+            <template #prefix>
+              <n-icon size="18" color="#808695" :component="SafetyCertificateOutlined" />
+            </template>
+          </n-input>
+          <img
+            style="width: 100px"
+            :src="codeBase64"
+            @click="refreshCode"
+            loading="lazy"
+            alt="点击获取"
+          />
+        </n-input-group>
+      </n-form-item>
+
       <n-form-item path="code">
         <n-input-group>
           <n-input
@@ -116,13 +137,13 @@
       <FormOther moduleKey="register" tag="注册账号" @updateActiveModule="updateActiveModule" />
     </n-space>
 
-    <DemoAccount @login="handleDemoAccountLogin" />
+    <DemoAccount @fill="handleDemoAccountFill" />
   </n-form>
 </template>
 
 <script lang="ts" setup>
   import '../components/style.less';
-  import { ref, onMounted } from 'vue';
+  import { ref, onMounted, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
   import { useUserStore } from '@/store/modules/user';
   import { useMessage, useLoadingBar } from 'naive-ui';
@@ -158,6 +179,8 @@
   interface FormMobileState {
     mobile: string;
     code: string;
+    cid: string;
+    imageCode: string;
   }
 
   const formRef = ref();
@@ -187,6 +210,8 @@
   const formMobile = ref<FormMobileState>({
     mobile: '',
     code: '',
+    cid: '',
+    imageCode: '',
   });
 
   const rules = {
@@ -196,6 +221,7 @@
 
   const mobileRules = {
     mobile: { required: true, message: '请输入手机号码', trigger: 'blur' },
+    imageCode: { required: true, message: '请输入图形验证码', trigger: 'blur' },
     code: { required: true, message: '请输入验证码', trigger: 'blur' },
   };
 
@@ -222,7 +248,7 @@
   };
 
   async function refreshCode() {
-    if (userStore.loginConfig?.loginCaptchaSwitch !== 1) {
+    if (props.mode === 'account' && userStore.loginConfig?.loginCaptchaSwitch !== 1) {
       return;
     }
     loadingBar.start();
@@ -230,16 +256,14 @@
     codeBase64.value = data.base64;
     formInline.value.cid = data.cid;
     formInline.value.code = '';
+    formMobile.value.cid = data.cid;
+    formMobile.value.imageCode = '';
     loadingBar.finish();
   }
 
-  async function handleDemoAccountLogin(user: { username: string; password: string }) {
-    const params = {
-      username: user.username,
-      password: aesEcb.encrypt(user.password),
-      isLock: true,
-    };
-    await handleLoginResp(userStore.login(params));
+  function handleDemoAccountFill(user: { username: string; password: string }) {
+    formInline.value.username = user.username;
+    formInline.value.pass = user.password;
   }
 
   const handleMobileSubmit = (e) => {
@@ -264,7 +288,19 @@
   function sendMobileCode() {
     validate.phone(mobileRules.mobile, formMobile.value.mobile, function (error?: Error) {
       if (error === undefined) {
-        activateSend(SendSms({ mobile: formMobile.value.mobile, event: 'login' }));
+        if (!formMobile.value.imageCode) {
+          message.error('请输入图形验证码');
+          return;
+        }
+        activateSend(
+          SendSms({
+            mobile: formMobile.value.mobile,
+            event: 'login',
+            cid: formMobile.value.cid,
+            imageCode: formMobile.value.imageCode,
+          })
+        );
+        refreshCode();
         return;
       }
       message.error(error.message);
@@ -307,6 +343,13 @@
       loading.value = false;
     }
   }
+
+  watch(
+    () => props.mode,
+    () => {
+      refreshCode();
+    }
+  );
 
   onMounted(() => {
     setTimeout(function () {

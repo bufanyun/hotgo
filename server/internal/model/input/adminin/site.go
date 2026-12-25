@@ -52,7 +52,6 @@ type AccountLoginInp struct {
 	Password string `json:"password" v:"required#密码不能为空" dc:"密码"`
 	Cid      string `json:"cid"  dc:"验证码ID"`
 	Code     string `json:"code" dc:"验证码"`
-	IsLock   bool   `json:"isLock"  dc:"是否为锁屏状态"`
 }
 
 // MobileLoginInp 手机号登录

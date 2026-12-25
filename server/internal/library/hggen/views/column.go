@@ -16,6 +16,7 @@ import (
 	"hotgo/internal/model/input/sysin"
 
 	"github.com/gogf/gf/v2/database/gdb"
+	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/text/gregex"
 	"github.com/gogf/gf/v2/text/gstr"
@@ -24,6 +25,11 @@ import (
 
 // DoTableColumns 获取指定表生成字段列表
 func DoTableColumns(ctx context.Context, in *sysin.GenCodesColumnListInp, config gendao.CGenDaoInput) (fields []*sysin.GenCodesColumnListModel, err error) {
+	if in.Table == "" || !regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`).MatchString(in.Table) {
+		err = gerror.New("表名称不合法")
+		return
+	}
+
 	var (
 		sql  string
 		conf = g.DB(in.Name).GetConfig()
@@ -64,7 +70,7 @@ func DoTableColumns(ctx context.Context, in *sysin.GenCodesColumnListInp, config
 			LEFT JOIN pg_attrdef ad ON a.attrelid = ad.adrelid AND a.attnum = ad.adnum
 			LEFT JOIN pg_constraint pk ON pk.conrelid = c.oid AND pk.contype = 'p' AND a.attnum = ANY(pk.conkey)
 			LEFT JOIN pg_constraint uk ON uk.conrelid = c.oid AND uk.contype = 'u' AND a.attnum = ANY(uk.conkey)
-			WHERE n.nspname = 'public'
+			WHERE n.nspname = current_schema()
 				AND c.relname = '` + in.Table + `'
 				AND a.attnum > 0
 				AND NOT a.attisdropped

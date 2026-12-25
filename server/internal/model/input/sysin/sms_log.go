@@ -10,6 +10,7 @@ import (
 	"hotgo/internal/consts"
 	"hotgo/internal/model/entity"
 	"hotgo/internal/model/input/form"
+	"hotgo/utility/validate"
 
 	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/os/gtime"
@@ -71,10 +72,32 @@ type SmsLogStatusModel struct{}
 
 // SendCodeInp 发送验证码
 type SendCodeInp struct {
-	Event    string `json:"event"     description:"事件"`  // 必填
-	Mobile   string `json:"mobile"    description:"手机号"` // 必填
-	Code     string `json:"-"         description:"验证码或短信内容"`
-	Template string `json:"-"         description:"发信模板 "`
+	Event     string `json:"event"     description:"事件"`  // 必填
+	Mobile    string `json:"mobile"    description:"手机号"` // 必填
+	Cid       string `json:"cid"       description:"图形验证码ID"`
+	ImageCode string `json:"imageCode" description:"图形验证码"`
+	Code      string `json:"-"         description:"验证码或短信内容"`
+	Template  string `json:"-"         description:"发信模板 "`
+}
+
+func (in *SendCodeInp) Filter(ctx context.Context) (err error) {
+	if in.Event == "" {
+		err = gerror.New("事件不能为空")
+		return
+	}
+	if _, ok := consts.SmsTemplateEventMap[in.Event]; !ok {
+		err = gerror.New("事件类型无效")
+		return
+	}
+	if in.Mobile == "" {
+		err = gerror.New("手机号不能为空")
+		return
+	}
+	if !validate.IsMobile(in.Mobile) {
+		err = gerror.New("手机号格式不正确")
+		return
+	}
+	return
 }
 
 // VerifyCodeInp 效验验证码

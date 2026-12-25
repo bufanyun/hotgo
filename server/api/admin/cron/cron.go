@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ViewReq 获取信息
 type ViewReq struct {
-	g.Meta `path:"/cron/view" method:"get" tags:"定时任务" summary:"获取指定信息"`
+	g.Meta `path:"/cron/view" method:"get" tags:"定时任务" summary:"获取定时任务详情"`
 	sysin.CronViewInp
 }
 

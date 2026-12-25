@@ -12,7 +12,7 @@ import (
 
 // TestReq 测试
 type TestReq struct {
-	g.Meta `path:"/index/test" method:"get" tags:"功能案例" summary:"测试"`
+	g.Meta `path:"/index/test" method:"get" tags:"功能案例" summary:"前台功能案例测试"`
 	sysin.IndexTestInp
 }
 

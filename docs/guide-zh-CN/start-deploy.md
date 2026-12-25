@@ -81,7 +81,7 @@ pnpm run build 或 npm run build
       location = /socket  {
   			proxy_pass http://127.0.0.1:8000/socket;
   			proxy_set_header X-Real-IP $remote_addr;
-  			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  			proxy_set_header X-Forwarded-For $remote_addr;
   			proxy_set_header Host $host;
   			proxy_set_header X-NginX-Proxy true;
   			proxy_http_version 1.1;
@@ -96,7 +96,7 @@ pnpm run build 或 npm run build
       location ^~ / {
           proxy_set_header Host $http_host;
           proxy_set_header  X-Real-IP $remote_addr;
-          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-For $remote_addr;
           proxy_set_header X-Forwarded-Proto $scheme;
           proxy_pass http://127.0.0.1:8000/;
           proxy_redirect off;
@@ -106,3 +106,5 @@ pnpm run build 或 npm run build
           proxy_set_header Connection upgrade;
     }
 ```
+
+> `X-Real-IP` 和 `X-Forwarded-For` 都用 `$remote_addr` 覆盖写入，不要用 `$proxy_add_x_forwarded_for`，否则客户端可以伪造来源 IP。生产环境不要把 `8000` 直接暴露到公网。如果前面还有 CDN 或其他代理，需要先在 Nginx 还原真实客户端 IP，再按上面的方式转发。

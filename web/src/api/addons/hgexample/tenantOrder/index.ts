@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取多租户功能演示列表
 export function List(params) {
@@ -38,5 +38,5 @@ export function View(params) {
 
 // 导出多租户功能演示
 export function Export(params) {
-  jumpExport('/hgexample/tenantOrder/export', params);
+  return postExport('/hgexample/tenantOrder/export', params);
 }

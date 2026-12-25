@@ -17,12 +17,12 @@ func AppName(ctx context.Context) string {
 
 // Debug debug
 func Debug(ctx context.Context) bool {
-	return g.Cfg().MustGet(ctx, "system.debug", true).Bool()
+	return g.Cfg().MustGet(ctx, "system.debug", false).Bool()
 }
 
 // IsDemo 是否为演示系统
 func IsDemo(ctx context.Context) bool {
-	return g.Cfg().MustGet(ctx, "system.isDemo", true).Bool()
+	return g.Cfg().MustGet(ctx, "system.isDemo", false).Bool()
 }
 
 // IsCluster 是否为集群部署

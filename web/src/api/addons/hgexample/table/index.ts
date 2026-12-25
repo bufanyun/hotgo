@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 列表
 export function List(params) {
@@ -64,5 +64,5 @@ export function MaxSort() {
 
 // 导出
 export function Export(params) {
-  jumpExport('/hgexample/table/export', params);
+  return postExport('/hgexample/table/export', params);
 }

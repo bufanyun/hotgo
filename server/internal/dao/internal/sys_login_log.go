@@ -31,6 +31,11 @@ type SysLoginLogColumns struct {
 	ProvinceId string // 省编码
 	CityId     string // 市编码
 	UserAgent  string // UA信息
+	Url        string // 请求地址
+	Method     string // 请求方式
+	PostData   string // POST数据
+	HeaderData string // 请求头
+	ErrorCode  string // 错误码
 	ErrMsg     string // 错误提示
 	Status     string // 状态
 	CreatedAt  string // 创建时间
@@ -49,6 +54,11 @@ var sysLoginLogColumns = SysLoginLogColumns{
 	ProvinceId: "province_id",
 	CityId:     "city_id",
 	UserAgent:  "user_agent",
+	Url:        "url",
+	Method:     "method",
+	PostData:   "post_data",
+	HeaderData: "header_data",
+	ErrorCode:  "error_code",
 	ErrMsg:     "err_msg",
 	Status:     "status",
 	CreatedAt:  "created_at",

@@ -24,7 +24,7 @@ type ListRes struct {
 
 // BuildReq 提交生成
 type BuildReq struct {
-	g.Meta `path:"/addons/build" method:"post" tags:"插件管理" summary:"提交生成"`
+	g.Meta `path:"/addons/build" method:"post" tags:"插件管理" summary:"生成插件代码"`
 	sysin.AddonsBuildInp
 }
 

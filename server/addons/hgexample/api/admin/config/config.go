@@ -12,7 +12,7 @@ import (
 
 // GetReq 获取指定分组的配置
 type GetReq struct {
-	g.Meta `path:"/config/get" method:"get" tags:"配置" summary:"获取指定分组的配置"`
+	g.Meta `path:"/config/get" method:"get" tags:"功能案例" summary:"获取插件配置"`
 	sysin.GetConfigInp
 }
 
@@ -22,7 +22,7 @@ type GetRes struct {
 
 // UpdateReq 获取指定分组的配置
 type UpdateReq struct {
-	g.Meta `path:"/config/update" method:"post" tags:"配置" summary:"获取指定分组的配置"`
+	g.Meta `path:"/config/update" method:"post" tags:"功能案例" summary:"更新插件配置"`
 	sysin.UpdateConfigInp
 }
 

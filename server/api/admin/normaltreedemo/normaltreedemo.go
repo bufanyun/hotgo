@@ -16,7 +16,7 @@ import (
 
 // ListReq 查询普通树表列表
 type ListReq struct {
-	g.Meta `path:"/normalTreeDemo/list" method:"get" tags:"普通树表" summary:"获取普通树表列表"`
+	g.Meta `path:"/normalTreeDemo/list" method:"get" tags:"生成演示" summary:"获取普通树表列表"`
 	sysin.NormalTreeDemoListInp
 }
 
@@ -27,7 +27,7 @@ type ListRes struct {
 
 // ViewReq 获取普通树表指定信息
 type ViewReq struct {
-	g.Meta `path:"/normalTreeDemo/view" method:"get" tags:"普通树表" summary:"获取普通树表指定信息"`
+	g.Meta `path:"/normalTreeDemo/view" method:"get" tags:"生成演示" summary:"获取普通树表指定信息"`
 	sysin.NormalTreeDemoViewInp
 }
 
@@ -37,7 +37,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增普通树表
 type EditReq struct {
-	g.Meta `path:"/normalTreeDemo/edit" method:"post" tags:"普通树表" summary:"修改/新增普通树表"`
+	g.Meta `path:"/normalTreeDemo/edit" method:"post" tags:"生成演示" summary:"修改/新增普通树表"`
 	sysin.NormalTreeDemoEditInp
 }
 
@@ -45,7 +45,7 @@ type EditRes struct{}
 
 // DeleteReq 删除普通树表
 type DeleteReq struct {
-	g.Meta `path:"/normalTreeDemo/delete" method:"post" tags:"普通树表" summary:"删除普通树表"`
+	g.Meta `path:"/normalTreeDemo/delete" method:"post" tags:"生成演示" summary:"删除普通树表"`
 	sysin.NormalTreeDemoDeleteInp
 }
 
@@ -53,7 +53,7 @@ type DeleteRes struct{}
 
 // MaxSortReq 获取普通树表最大排序
 type MaxSortReq struct {
-	g.Meta `path:"/normalTreeDemo/maxSort" method:"get" tags:"普通树表" summary:"获取普通树表最大排序"`
+	g.Meta `path:"/normalTreeDemo/maxSort" method:"get" tags:"生成演示" summary:"获取普通树表最大排序"`
 	sysin.NormalTreeDemoMaxSortInp
 }
 
@@ -63,7 +63,7 @@ type MaxSortRes struct {
 
 // TreeOptionReq 获取普通树表关系树选项
 type TreeOptionReq struct {
-	g.Meta `path:"/normalTreeDemo/treeOption" method:"get" tags:"普通树表" summary:"获取普通树表关系树选项"`
+	g.Meta `path:"/normalTreeDemo/treeOption" method:"get" tags:"生成演示" summary:"获取普通树表关系树选项"`
 }
 
 type TreeOptionRes []tree.Node

@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ExportReq 导出登录日志列表
 type ExportReq struct {
-	g.Meta `path:"/loginLog/export" method:"get" tags:"登录日志" summary:"导出登录日志列表"`
+	g.Meta `path:"/loginLog/export" method:"post" tags:"登录日志" summary:"导出登录日志列表"`
 	sysin.LoginLogListInp
 }
 
@@ -37,3 +37,13 @@ type DeleteReq struct {
 }
 
 type DeleteRes struct{}
+
+// ViewReq 获取指定登录日志
+type ViewReq struct {
+	g.Meta `path:"/loginLog/view" method:"get" tags:"登录日志" summary:"获取指定登录日志"`
+	sysin.LoginLogViewInp
+}
+
+type ViewRes struct {
+	*sysin.LoginLogViewModel
+}

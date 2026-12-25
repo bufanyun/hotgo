@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取登录日志列表
 export function List(params) {
@@ -20,5 +20,14 @@ export function Delete(params) {
 
 // 导出登录日志
 export function Export(params) {
-  jumpExport('/loginLog/export', params);
+  return postExport('/loginLog/export', params);
+}
+
+// 获取指定登录日志
+export function View(params) {
+  return http.request({
+    url: '/loginLog/view',
+    method: 'GET',
+    params,
+  });
 }

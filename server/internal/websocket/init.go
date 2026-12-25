@@ -46,7 +46,12 @@ func WsPage(r *ghttp.Request) {
 			return true
 		},
 	}
-	conn, err := upGrader.Upgrade(r.Response.Writer, r.Request, nil)
+	var respHeader http.Header
+	if proto := r.Header.Get("Sec-WebSocket-Protocol"); proto != "" {
+		respHeader = make(http.Header)
+		respHeader.Set("Sec-WebSocket-Protocol", proto)
+	}
+	conn, err := upGrader.Upgrade(r.Response.Writer, r.Request, respHeader)
 	if err != nil {
 		return
 	}

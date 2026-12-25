@@ -59,6 +59,27 @@
       </n-input>
     </n-form-item>
 
+    <n-form-item path="imageCode">
+      <n-input-group>
+        <n-input
+          :style="{ width: '100%' }"
+          placeholder="图形验证码"
+          v-model:value="formInline.imageCode"
+        >
+          <template #prefix>
+            <n-icon size="18" color="#808695" :component="SafetyCertificateOutlined" />
+          </template>
+        </n-input>
+        <img
+          style="width: 100px"
+          :src="codeBase64"
+          @click="refreshCode"
+          loading="lazy"
+          alt="点击获取"
+        />
+      </n-input-group>
+    </n-form-item>
+
     <n-form-item path="code">
       <n-input-group>
         <n-input
@@ -152,6 +173,7 @@
   import { useSendCode } from '@/hooks/common';
   import { validate } from '@/utils/validateUtil';
   import { register, SendSms } from '@/api/system/user';
+  import { GetCaptcha } from '@/api/base';
   import { useUserStore } from '@/store/modules/user';
   import { adaModalWidth } from '@/utils/hotgo';
 
@@ -163,6 +185,8 @@
     code: string;
     inviteCode: string;
     password: string;
+    cid: string;
+    imageCode: string;
   }
 
   const emit = defineEmits(['updateActiveModule']);
@@ -177,6 +201,7 @@
   const { sendLabel, isCounting, loading: sendLoading, activateSend } = useSendCode();
   const agreement = ref(false);
   const inviteCodeDisabled = ref(false);
+  const codeBase64 = ref('');
   const dialogWidth = computed(() => {
     return adaModalWidth();
   });
@@ -189,12 +214,15 @@
     code: '',
     inviteCode: '',
     password: '',
+    cid: '',
+    imageCode: '',
   });
 
   const rules = {
     username: { required: true, message: '请输入用户名', trigger: 'blur' },
     pass: { required: true, message: '请输入密码', trigger: 'blur' },
     mobile: { required: true, message: '请输入手机号码', trigger: 'blur' },
+    imageCode: { required: true, message: '请输入图形验证码', trigger: 'blur' },
     code: { required: true, message: '请输入验证码', trigger: 'blur' },
   };
 
@@ -239,12 +267,20 @@
     });
   };
 
+  async function refreshCode() {
+    const data = await GetCaptcha();
+    codeBase64.value = data.base64;
+    formInline.value.cid = data.cid;
+    formInline.value.imageCode = '';
+  }
+
   onMounted(() => {
     const inviteCode = router.currentRoute.value.query?.inviteCode as string;
     if (inviteCode) {
       inviteCodeDisabled.value = true;
       formInline.value.inviteCode = inviteCode;
     }
+    refreshCode();
   });
 
   function updateActiveModule(key: string) {
@@ -254,7 +290,19 @@
   function sendMobileCode() {
     validate.phone(rules.mobile, formInline.value.mobile, function (error?: Error) {
       if (error === undefined) {
-        activateSend(SendSms({ mobile: formInline.value.mobile, event: 'register' }));
+        if (!formInline.value.imageCode) {
+          message.error('请输入图形验证码');
+          return;
+        }
+        activateSend(
+          SendSms({
+            mobile: formInline.value.mobile,
+            event: 'register',
+            cid: formInline.value.cid,
+            imageCode: formInline.value.imageCode,
+          })
+        );
+        refreshCode();
         return;
       }
       message.error(error.message);

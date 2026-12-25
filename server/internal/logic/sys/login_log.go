@@ -18,6 +18,7 @@ import (
 	"github.com/gogf/gf/v2/util/gconv"
 	"hotgo/internal/consts"
 	"hotgo/internal/dao"
+	"hotgo/internal/library/contexts"
 	"hotgo/internal/library/hgorm/handler"
 	"hotgo/internal/library/hgorm/hook"
 	"hotgo/internal/library/location"
@@ -87,10 +88,15 @@ func (s *sSysLoginLog) List(ctx context.Context, in *sysin.LoginLogListInp) (lis
 		}
 		v.Os = useragent.GetOs(v.UserAgent)
 		v.Browser = useragent.GetBrowser(v.UserAgent)
-		v.SysLogId, err = dao.SysLog.Ctx(ctx).Fields(dao.SysLog.Columns().Id).Where(dao.SysLog.Columns().ReqId, v.ReqId).Value()
-		if err != nil {
-			return nil, 0, err
-		}
+	}
+	return
+}
+
+// View 获取指定登录日志
+func (s *sSysLoginLog) View(ctx context.Context, in *sysin.LoginLogViewInp) (res *sysin.LoginLogViewModel, err error) {
+	if err = s.Model(ctx).Hook(hook.CityLabel).WherePri(in.Id).Scan(&res); err != nil {
+		err = gerror.Wrap(err, consts.ErrorORM)
+		return
 	}
 	return
 }
@@ -154,16 +160,24 @@ func (s *sSysLoginLog) Push(ctx context.Context, in *sysin.LoginLogPushInp) {
 	models.ReqId = gctx.CtxId(ctx)
 	models.MemberId = in.Response.Id
 	models.Username = in.Response.Username
+	if models.Username == "" {
+		models.Username = in.Username
+	}
 	models.LoginAt = gtime.Now()
 	models.LoginIp = clientIp
 	models.UserAgent = r.UserAgent()
 	models.ProvinceId = ipData.ProvinceCode
 	models.CityId = ipData.CityCode
 	models.Status = consts.StatusEnabled
+	models.Url = r.URL.Path
+	models.Method = r.Method
+	models.PostData = loginLogPostData(ctx, r)
+	models.HeaderData = loginLogHeaderData(r)
 
 	if in.Err != nil {
 		models.Status = consts.StatusDisable
 		models.ErrMsg = in.Err.Error()
+		models.ErrorCode = -1
 	}
 
 	models.Response = gjson.New(consts.NilJsonToString)
@@ -176,6 +190,36 @@ func (s *sSysLoginLog) Push(ctx context.Context, in *sysin.LoginLogPushInp) {
 	if err = queue.Push(consts.QueueLoginLogTopic, models); err != nil {
 		g.Log().Warningf(ctx, "push LoginLog err:%+v, models:%v", err, gjson.New(models).String())
 	}
+}
+
+// loginLogPostData 提取登录请求参数，并隐藏密码、手机号、验证码等敏感字段
+func loginLogPostData(ctx context.Context, r *ghttp.Request) *gjson.Json {
+	postData := gjson.New(consts.NilJsonToString)
+	if mctx := contexts.Get(ctx); mctx != nil {
+		if body, ok := mctx.Data["request.body"].(*gjson.Json); ok && body != nil {
+			postData = body
+		}
+	}
+	if postData.IsNil() || len(postData.Map()) == 0 {
+		return gjson.New(consts.NilJsonToString)
+	}
+	service.SysLog().HideSensitiveLogFields(postData)
+	return postData
+}
+
+// loginLogHeaderData 提取登录请求头，并移除令牌、Cookie 等敏感头
+func loginLogHeaderData(r *ghttp.Request) *gjson.Json {
+	headerData := gjson.New(consts.NilJsonToString)
+	if reqHeadersBytes, _ := gjson.New(r.Header).MarshalJSON(); len(reqHeadersBytes) > 0 {
+		headerData = gjson.New(reqHeadersBytes)
+	}
+	headerData.MustRemove("Authorization")
+	headerData.MustRemove("authorization")
+	headerData.MustRemove("Cookie")
+	headerData.MustRemove("cookie")
+	headerData.MustRemove("Sec-WebSocket-Protocol")
+	headerData.MustRemove("sec-websocket-protocol")
+	return headerData
 }
 
 // RealWrite 真实写入

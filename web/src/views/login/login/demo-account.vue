@@ -7,7 +7,7 @@
           v-for="item in accounts"
           :key="item.username"
           type="primary"
-          @click="login(item.username, item.password)"
+          @click="fill(item.username, item.password)"
         >
           {{ item.name }}
         </n-button>
@@ -22,15 +22,15 @@
 <script lang="ts" setup>
 import { getDemoAccounts } from "@/debug/account";
 interface Emits {
-  (e: "login", param: { username: string; password: string }): void;
+  (e: "fill", param: { username: string; password: string }): void;
 }
 
 const emit = defineEmits<Emits>();
 
 const accounts = getDemoAccounts();
 
-function login(username: string, password: string) {
-  emit("login", { username, password });
+function fill(username: string, password: string) {
+  emit("fill", { username, password });
 }
 </script>
 

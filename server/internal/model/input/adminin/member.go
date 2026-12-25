@@ -15,6 +15,7 @@ import (
 	"hotgo/internal/library/contexts"
 	"hotgo/internal/model/entity"
 	"hotgo/internal/model/input/form"
+	"hotgo/utility/simple"
 	"hotgo/utility/validate"
 )
 
@@ -76,7 +77,25 @@ type MemberUpdateProfileInp struct {
 type MemberUpdatePwdInp struct {
 	Id          int64  `json:"id" dc:"用户ID"`
 	OldPassword string `json:"oldPassword" v:"required#原密码不能为空"  dc:"原密码"`
-	NewPassword string `json:"newPassword" v:"required|length:6,16#新密码不能为空#新密码需在6~16之间"  dc:"新密码"`
+	NewPassword string `json:"newPassword" v:"required#新密码不能为空"  dc:"新密码"`
+}
+
+// Filter 解密并校验修改密码参数
+func (in *MemberUpdatePwdInp) Filter(ctx context.Context) (err error) {
+	oldPassword, err := simple.DecryptText(in.OldPassword)
+	if err != nil {
+		return err
+	}
+	newPassword, err := simple.DecryptText(in.NewPassword)
+	if err != nil {
+		return err
+	}
+	if err = g.Validator().Data(newPassword).Rules("length:6,16").Messages("新密码需在6~16之间").Run(ctx); err != nil {
+		return
+	}
+	in.OldPassword = oldPassword
+	in.NewPassword = newPassword
+	return
 }
 
 // MemberResetPwdInp 重置密码

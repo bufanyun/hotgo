@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取CURD列表列表
 export function List(params) {
@@ -64,5 +64,5 @@ export function MaxSort() {
 
 // 导出CURD列表
 export function Export(params) {
-  jumpExport('/curdDemo/export', params);
+  return postExport('/curdDemo/export', params);
 }

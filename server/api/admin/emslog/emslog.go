@@ -13,7 +13,7 @@ import (
 
 // ListReq 查询列表
 type ListReq struct {
-	g.Meta `path:"/emsLog/list" method:"get" tags:"邮件记录" summary:"获取邮件记录列表"`
+	g.Meta `path:"/emsLog/list" method:"get" tags:"邮件" summary:"获取邮件记录列表"`
 	sysin.EmsLogListInp
 }
 
@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ViewReq 获取指定信息
 type ViewReq struct {
-	g.Meta `path:"/emsLog/view" method:"get" tags:"邮件记录" summary:"获取指定信息"`
+	g.Meta `path:"/emsLog/view" method:"get" tags:"邮件" summary:"获取邮件记录详情"`
 	sysin.EmsLogViewInp
 }
 
@@ -34,7 +34,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增数据
 type EditReq struct {
-	g.Meta `path:"/emsLog/edit" method:"post" tags:"邮件记录" summary:"修改/新增邮件记录"`
+	g.Meta `path:"/emsLog/edit" method:"post" tags:"邮件" summary:"修改/新增邮件记录"`
 	sysin.EmsLogEditInp
 }
 
@@ -42,7 +42,7 @@ type EditRes struct{}
 
 // DeleteReq 删除
 type DeleteReq struct {
-	g.Meta `path:"/emsLog/delete" method:"post" tags:"邮件记录" summary:"删除邮件记录"`
+	g.Meta `path:"/emsLog/delete" method:"post" tags:"邮件" summary:"删除邮件记录"`
 	sysin.EmsLogDeleteInp
 }
 
@@ -50,7 +50,7 @@ type DeleteRes struct{}
 
 // StatusReq 更新状态
 type StatusReq struct {
-	g.Meta `path:"/emsLog/status" method:"post" tags:"邮件记录" summary:"更新邮件记录状态"`
+	g.Meta `path:"/emsLog/status" method:"post" tags:"邮件" summary:"更新邮件记录状态"`
 	sysin.EmsLogStatusInp
 }
 
@@ -58,7 +58,7 @@ type StatusRes struct{}
 
 // SendTestReq 更新状态
 type SendTestReq struct {
-	g.Meta `path:"/emsLog/sendTest" method:"post" tags:"邮件记录" summary:"发送测试邮件"`
+	g.Meta `path:"/emsLog/sendTest" method:"post" tags:"邮件" summary:"发送测试邮件"`
 	sysin.SendEmsInp
 }
 

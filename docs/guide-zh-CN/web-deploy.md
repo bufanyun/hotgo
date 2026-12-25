@@ -249,7 +249,7 @@ server {
   location /api {
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For $remote_addr;
     # 后台接口地址
     proxy_pass http://110.110.1.1:8080/api;
     proxy_redirect default;

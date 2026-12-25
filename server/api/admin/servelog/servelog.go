@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ExportReq 导出服务日志列表
 type ExportReq struct {
-	g.Meta `path:"/serveLog/export" method:"get" tags:"服务日志" summary:"导出服务日志列表"`
+	g.Meta `path:"/serveLog/export" method:"post" tags:"服务日志" summary:"导出服务日志列表"`
 	sysin.ServeLogListInp
 }
 

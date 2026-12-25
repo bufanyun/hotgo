@@ -12,7 +12,7 @@ import (
 
 // WechatAuthorizeReq 微信用户授权
 type WechatAuthorizeReq struct {
-	g.Meta `path:"/wechat/authorize" method:"get" tags:"微信" summary:"微信用户授权"`
+	g.Meta `path:"/wechat/authorize" method:"get" tags:"后台基础" summary:"微信用户授权"`
 	commonin.WechatAuthorizeInp
 }
 
@@ -22,7 +22,7 @@ type WechatAuthorizeRes struct {
 
 // WechatAuthorizeCallReq 微信用户授权回调
 type WechatAuthorizeCallReq struct {
-	g.Meta `path:"/wechat/authorizeCall" method:"get" tags:"微信" summary:"微信用户授权"`
+	g.Meta `path:"/wechat/authorizeCall" method:"get" tags:"后台基础" summary:"微信用户授权回调"`
 	commonin.WechatAuthorizeCallInp
 }
 

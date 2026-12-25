@@ -55,7 +55,7 @@ export default () => {
       return;
     }
     try {
-      socket = new WebSocket(`${useUserStore.config?.wsAddr}?authorization=${useUserStore.token}`);
+      socket = new WebSocket(`${useUserStore.config?.wsAddr}`, [useUserStore.token]);
       init();
       if (lockReconnect) {
         lockReconnect = false;

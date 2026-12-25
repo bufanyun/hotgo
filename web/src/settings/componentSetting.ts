@@ -28,7 +28,7 @@ export default {
     //最大上传图片大小
     maxSize: 10,
     //图片上传类型
-    imageType: ['image/png', 'image/jpg', 'image/jpeg', 'image/gif', 'image/svg+xml', 'image/webp'],
+    imageType: ['image/png', 'image/jpg', 'image/jpeg', 'image/gif', 'image/webp'],
     //文件上传类型
     fileType: [
       // 图片
@@ -36,7 +36,6 @@ export default {
       'image/jpg',
       'image/jpeg',
       'image/gif',
-      'image/svg+xml',
       'image/webp',
       // 文档
       'application/msword',

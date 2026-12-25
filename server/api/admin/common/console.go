@@ -9,7 +9,7 @@ import "github.com/gogf/gf/v2/frame/g"
 
 // ConsoleStatReq 控制台统计
 type ConsoleStatReq struct {
-	g.Meta `path:"/console/stat" method:"get" tags:"控制台" summary:"综合数据统计"`
+	g.Meta `path:"/console/stat" method:"get" tags:"后台基础" summary:"综合数据统计"`
 }
 
 type ConsoleStatRes struct {

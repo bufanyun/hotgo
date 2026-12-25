@@ -14,6 +14,10 @@ import (
 )
 
 type (
+	ICommon interface {
+		// BindSwaggerDoc 给接口文档加上访问密码，并切换为便于搜索和调试的文档界面
+		BindSwaggerDoc(ctx context.Context, server *ghttp.Server)
+	}
 	ICommonUpload interface {
 		// UploadFile 上传文件
 		UploadFile(ctx context.Context, uploadType string, file *ghttp.UploadFile) (res *sysin.AttachmentListModel, err error)
@@ -37,9 +41,21 @@ type (
 )
 
 var (
+	localCommon       ICommon
 	localCommonUpload ICommonUpload
 	localCommonWechat ICommonWechat
 )
+
+func Common() ICommon {
+	if localCommon == nil {
+		panic("implement not found for interface ICommon, forgot register?")
+	}
+	return localCommon
+}
+
+func RegisterCommon(i ICommon) {
+	localCommon = i
+}
 
 func CommonUpload() ICommonUpload {
 	if localCommonUpload == nil {

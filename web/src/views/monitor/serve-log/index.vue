@@ -50,6 +50,7 @@
             type="primary"
             @click="handleExport"
             class="min-left-space"
+            :loading="exportLoading"
             v-if="hasPermission(['/serveLog/delete'])"
           >
             <template #icon>
@@ -96,6 +97,7 @@
         </template>
       </n-modal>
     </n-card>
+    <View ref="viewRef" />
   </div>
 </template>
 
@@ -108,18 +110,19 @@
   import { List, Export, Delete } from '@/api/serveLog';
   import { columns, schemas } from './model';
   import { ExportOutlined, DeleteOutlined } from '@vicons/antd';
-  import { useRouter } from 'vue-router';
   import { JsonViewer } from 'vue3-json-viewer';
   import 'vue3-json-viewer/dist/vue3-json-viewer.css';
   import { adaTableScrollX } from '@/utils/hotgo';
   import { loadOptions } from './model';
+  import View from '@/views/log/log/view.vue';
 
   const { hasPermission } = usePermission();
-  const router = useRouter();
+  const viewRef = ref();
   const actionRef = ref();
   const dialog = useDialog();
   const message = useMessage();
   const searchFormRef = ref<any>({});
+  const exportLoading = ref(false);
   const batchDeleteDisabled = ref(true);
   const checkedIds = ref([]);
   const showModal = ref(false);
@@ -184,7 +187,7 @@
   }
 
   function handleView(record: Recordable) {
-    router.push({ name: 'log_view', params: { id: record.sysLogId } });
+    viewRef.value?.openModal(record.sysLogId);
   }
 
   function handleDelete(record: Recordable) {
@@ -219,9 +222,14 @@
     });
   }
 
-  function handleExport() {
-    message.loading('正在导出列表...', { duration: 1200 });
-    Export(searchFormRef.value?.formModel);
+  async function handleExport() {
+    exportLoading.value = true;
+    try {
+      await Export(searchFormRef.value?.formModel);
+    } catch {
+    } finally {
+      exportLoading.value = false;
+    }
   }
 
   onMounted(async () => {

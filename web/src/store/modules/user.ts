@@ -7,7 +7,6 @@ import {
   CURRENT_DICT,
   CURRENT_LOGIN_CONFIG,
   CURRENT_USER,
-  IS_LOCKSCREEN,
 } from '@/store/mutation-types';
 import { ResultEnum } from '@/enums/httpEnum';
 import {
@@ -174,7 +173,6 @@ export const useUserStore = defineStore({
           const ex = 30 * 24 * 60 * 60 * 1000;
           storage.set(ACCESS_TOKEN, data.token, ex);
           storage.set(CURRENT_USER, data, ex);
-          storage.set(IS_LOCKSCREEN, false);
           this.setToken(data.token);
           this.setUserInfo(data);
         }

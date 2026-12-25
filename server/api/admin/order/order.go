@@ -52,7 +52,7 @@ type ListRes struct {
 
 // ExportReq 导出充值订单列表
 type ExportReq struct {
-	g.Meta `path:"/order/export" method:"get" tags:"充值订单" summary:"导出充值订单列表"`
+	g.Meta `path:"/order/export" method:"post" tags:"充值订单" summary:"导出充值订单列表"`
 	adminin.OrderListInp
 }
 

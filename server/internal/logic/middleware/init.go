@@ -46,7 +46,6 @@ func NewMiddleware() *sMiddleware {
 		DemoWhiteList: g.Map{
 			"/admin/site/accountLogin": struct{}{}, // 账号登录
 			"/admin/site/mobileLogin":  struct{}{}, // 手机号登录
-			"/admin/genCodes/preview":  struct{}{}, // 预览代码
 		},
 		NotRecordRequest: g.Map{
 			"/admin/upload/file":       struct{}{}, // 上传文件
@@ -105,9 +104,23 @@ func getModule(path string) (module string) {
 	return slice[1]
 }
 
-// CORS allows Cross-origin resource sharing.
+// CORS 按 server.corsAllowOrigins 限制跨域来源。未配置或包含 * 时放行全部；填写主域名时，其子域名也会放行。
 func (s *sMiddleware) CORS(r *ghttp.Request) {
-	r.Response.CORSDefault()
+	domains := g.Cfg().MustGet(r.Context(), "server.corsAllowOrigins").Strings()
+	allowAll := len(domains) == 0
+	for _, domain := range domains {
+		if domain == "*" {
+			allowAll = true
+			break
+		}
+	}
+	if allowAll {
+		r.Response.CORSDefault()
+	} else {
+		opt := r.Response.DefaultCORSOptions()
+		opt.AllowDomain = domains
+		r.Response.CORS(opt)
+	}
 	r.Middleware.Next()
 }
 

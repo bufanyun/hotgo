@@ -3,8 +3,10 @@ system:
   # 应用名称
   appName: "hotgo"
   # debug开关，开启后接口出现错误时会向前端输出堆栈信息，可选：false|true，默认为true
+  # 生产环境请改为 false，避免把堆栈返回给前端
   debug: true
   # gf运行模式，可选：not-set|develop|testing|staging|product。product模式下后台【开发工具】菜单自动隐藏
+  # 生产环境请改为 product
   mode: "develop"
   # IP归属地解析方法，可选：cz88|whois，默认为whois
   ipMethod: "whois"
@@ -48,6 +50,7 @@ server:
   address: ":8000"                            # 本地监听地址。默认":8000"，多个地址以","号分隔。例如："192.168.2.3:8000,10.0.3.10:8001"
   openapiPath: "/api.json"                    # OpenAPI接口文档地址
   swaggerPath: "/swagger"                     # 内置SwaggerUI展示地址
+  swaggerPassword: "hotgo"                    # 接口文档访问密码，默认 hotgo。生产环境请修改
   serverRoot: "resource/public"               # 静态文件服务的目录根路径，配置时自动开启静态文件服务。
   DumpRouterMap: false                        # 是否在Server启动时打印所有的路由列表。
   logPath: "logs/server"                      # 服务日志保存路径
@@ -59,8 +62,9 @@ server:
   maxHeaderBytes: "100KB"                     # 请求头大小限制，请求头包括客户端提交的Cookie数据，默认设置为100KB
   clientMaxBodySize: "200MB"                  # 客户端提交的Body大小限制，同时也影响文件上传大小，默认设置为200MB
   serverAgent: "HG HTTP Server"               # 服务端Agent信息。默认为"HG HTTP Server"
+  corsAllowOrigins: ["*"]                     # 允许跨域的域名，* 表示全部。填写 example.com 时，www.example.com 等子域名也会放行。生产环境请改成实际前端域名
   # PProf配置
-  pprofEnabled: true                          # 是否开启PProf性能调试特性。默认为false
+  pprofEnabled: true                          # 是否开启PProf性能调试特性。默认为false。生产环境请改为 false
   pprofPattern: "/pprof"                      # 开启PProf时有效，表示PProf特性的页面访问路径，对当前Server绑定的所有域名有效。
   # 服务日志配置
   logger:
@@ -188,7 +192,7 @@ token:
   maxRefreshTimes: 30                    # 最大允许刷新次数，-1不限制。默认30次
   multiLogin: true                       # 是否允许多端登录， false|true 默认为true
   maxLoginFailures: 5                    # 连续登录失败次数，达到后锁定。0 表示不限制，默认5次
-  loginLockMinutes: 1                    # 锁定时长，单位：分钟。0 表示不锁定，默认1分钟
+  loginLockMinutes: 10                   # 锁定时长，单位：分钟。0 表示不锁定，默认10分钟
 
 
 # 消息队列
@@ -261,7 +265,7 @@ jaeger:
 
 # 生成代码
 hggen:
-  allowedIPs: [ "127.0.0.1", "*" ]                                      # 白名单，*代表所有，只有允许的IP后台才能使用生成代码功能
+  allowedIPs: [ "127.0.0.1" ]                                           # 白名单，*代表所有。生产环境不要配置 *，只保留实际运维 IP
   selectDbs: [ "default" ]                                              # 可选生成表的数据库配置名称，支持多库
   disableTables: [ "hg_sys_gen_codes","hg_admin_role_casbin" ]          # 禁用的表，禁用以后将不会在选择表中看到
   delimiters: [ "@{", "}" ]                                             # 模板引擎变量分隔符号

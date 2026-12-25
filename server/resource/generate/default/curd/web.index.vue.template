@@ -213,6 +213,7 @@
             type="primary"
             @click="handleExport"
             class="min-left-space"
+            :loading="exportLoading"
             v-if="hasPermission(['/@{.apiPrefix}/export'])"
           >
             <template #icon>
@@ -260,6 +261,7 @@
   const { hasPermission } = usePermission();
   const actionRef = ref();
   const searchFormRef = ref<any>({});
+  @{ if eq .options.Step.HasExport true }const exportLoading = ref(false);@{end}
   const editRef = ref();
   @{ if eq .options.Step.HasView true }const viewRef = ref();@{end}
   @{ if eq .options.Step.HasCheck true }const checkedIds = ref([]);@{end}
@@ -452,9 +454,14 @@
 
 @{ if eq .options.Step.HasExport true }
   // 导出
-  function handleExport() {
-    message.loading('正在导出列表...', { duration: 1200 });
-    Export(searchFormRef.value?.formModel);
+  async function handleExport() {
+    exportLoading.value = true;
+    try {
+      await Export(searchFormRef.value?.formModel);
+    } catch {
+    } finally {
+      exportLoading.value = false;
+    }
   }@{end}
 
 @{ if eq .options.Step.HasStatus true }

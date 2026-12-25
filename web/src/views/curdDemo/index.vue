@@ -29,7 +29,13 @@
             </template>
             批量删除
           </n-button>
-          <n-button type="primary" @click="handleExport" class="min-left-space" v-if="hasPermission(['/curdDemo/export'])">
+          <n-button
+            type="primary"
+            @click="handleExport"
+            class="min-left-space"
+            :loading="exportLoading"
+            v-if="hasPermission(['/curdDemo/export'])"
+          >
             <template #icon>
               <n-icon>
                 <ExportOutlined />
@@ -63,6 +69,7 @@
   const { hasPermission } = usePermission();
   const actionRef = ref();
   const searchFormRef = ref<any>({});
+  const exportLoading = ref(false);
   const editRef = ref();
 
   const checkedIds = ref([]);
@@ -183,9 +190,14 @@
   }
 
   // 导出
-  function handleExport() {
-    message.loading('正在导出列表...', { duration: 1200 });
-    Export(searchFormRef.value?.formModel);
+  async function handleExport() {
+    exportLoading.value = true;
+    try {
+      await Export(searchFormRef.value?.formModel);
+    } catch {
+    } finally {
+      exportLoading.value = false;
+    }
   }
 
   // 修改状态

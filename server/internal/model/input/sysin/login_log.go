@@ -7,7 +7,6 @@ package sysin
 
 import (
 	"context"
-	"github.com/gogf/gf/v2/database/gdb"
 	"github.com/gogf/gf/v2/encoding/gjson"
 	"github.com/gogf/gf/v2/os/gtime"
 	"hotgo/internal/model/entity"
@@ -29,6 +28,7 @@ type LoginLogViewInp struct {
 
 type LoginLogViewModel struct {
 	entity.SysLoginLog
+	CityLabel string `json:"cityLabel"`
 }
 
 // LoginLogListInp 获取登录日志列表
@@ -42,10 +42,9 @@ type LoginLogListInp struct {
 
 type LoginLogListModel struct {
 	entity.SysLoginLog
-	Os        string    `json:"os"`
-	Browser   string    `json:"browser"`
-	CityLabel string    `json:"cityLabel"`
-	SysLogId  gdb.Value `json:"sysLogId"`
+	Os        string `json:"os"`
+	Browser   string `json:"browser"`
+	CityLabel string `json:"cityLabel"`
 }
 
 func (in *LoginLogListInp) Filter(ctx context.Context) (err error) {
@@ -72,8 +71,9 @@ type LoginLogExportModel struct {
 	Browser    string      `json:"browser"`
 }
 
-// LoginLogPushInp 解推送登录日志
+// LoginLogPushInp 推送登录日志
 type LoginLogPushInp struct {
 	Response *adminin.LoginModel
 	Err      error
+	Username string // 本次尝试的账号；用户不存在时 Response 为空，用来补记
 }

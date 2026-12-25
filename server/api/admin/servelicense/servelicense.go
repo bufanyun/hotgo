@@ -25,7 +25,7 @@ type ListRes struct {
 
 // ExportReq 导出服务许可证列表
 type ExportReq struct {
-	g.Meta `path:"/serveLicense/export" method:"get" tags:"服务许可证" summary:"导出服务许可证列表"`
+	g.Meta `path:"/serveLicense/export" method:"post" tags:"服务许可证" summary:"导出服务许可证列表"`
 	sysin.ServeLicenseListInp
 }
 

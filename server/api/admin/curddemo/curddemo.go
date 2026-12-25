@@ -15,7 +15,7 @@ import (
 
 // ListReq 查询CURD列表列表
 type ListReq struct {
-	g.Meta `path:"/curdDemo/list" method:"get" tags:"CURD列表" summary:"获取CURD列表列表"`
+	g.Meta `path:"/curdDemo/list" method:"get" tags:"生成演示" summary:"获取CURD演示列表"`
 	sysin.CurdDemoListInp
 }
 
@@ -26,7 +26,7 @@ type ListRes struct {
 
 // ExportReq 导出CURD列表列表
 type ExportReq struct {
-	g.Meta `path:"/curdDemo/export" method:"get" tags:"CURD列表" summary:"导出CURD列表列表"`
+	g.Meta `path:"/curdDemo/export" method:"post" tags:"生成演示" summary:"导出CURD演示列表"`
 	sysin.CurdDemoListInp
 }
 
@@ -34,7 +34,7 @@ type ExportRes struct{}
 
 // ViewReq 获取CURD列表指定信息
 type ViewReq struct {
-	g.Meta `path:"/curdDemo/view" method:"get" tags:"CURD列表" summary:"获取CURD列表指定信息"`
+	g.Meta `path:"/curdDemo/view" method:"get" tags:"生成演示" summary:"获取CURD演示详情"`
 	sysin.CurdDemoViewInp
 }
 
@@ -44,7 +44,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增CURD列表
 type EditReq struct {
-	g.Meta `path:"/curdDemo/edit" method:"post" tags:"CURD列表" summary:"修改/新增CURD列表"`
+	g.Meta `path:"/curdDemo/edit" method:"post" tags:"生成演示" summary:"修改/新增CURD演示"`
 	sysin.CurdDemoEditInp
 }
 
@@ -52,7 +52,7 @@ type EditRes struct{}
 
 // DeleteReq 删除CURD列表
 type DeleteReq struct {
-	g.Meta `path:"/curdDemo/delete" method:"post" tags:"CURD列表" summary:"删除CURD列表"`
+	g.Meta `path:"/curdDemo/delete" method:"post" tags:"生成演示" summary:"删除CURD演示"`
 	sysin.CurdDemoDeleteInp
 }
 
@@ -60,7 +60,7 @@ type DeleteRes struct{}
 
 // MaxSortReq 获取CURD列表最大排序
 type MaxSortReq struct {
-	g.Meta `path:"/curdDemo/maxSort" method:"get" tags:"CURD列表" summary:"获取CURD列表最大排序"`
+	g.Meta `path:"/curdDemo/maxSort" method:"get" tags:"生成演示" summary:"获取CURD演示最大排序"`
 	sysin.CurdDemoMaxSortInp
 }
 
@@ -70,7 +70,7 @@ type MaxSortRes struct {
 
 // StatusReq 更新CURD列表状态
 type StatusReq struct {
-	g.Meta `path:"/curdDemo/status" method:"post" tags:"CURD列表" summary:"更新CURD列表状态"`
+	g.Meta `path:"/curdDemo/status" method:"post" tags:"生成演示" summary:"更新CURD演示状态"`
 	sysin.CurdDemoStatusInp
 }
 
@@ -78,7 +78,7 @@ type StatusRes struct{}
 
 // SwitchReq 更新CURD列表开关状态
 type SwitchReq struct {
-	g.Meta `path:"/curdDemo/switch" method:"post" tags:"CURD列表" summary:"更新CURD列表状态"`
+	g.Meta `path:"/curdDemo/switch" method:"post" tags:"生成演示" summary:"更新CURD演示开关"`
 	sysin.CurdDemoSwitchInp
 }
 

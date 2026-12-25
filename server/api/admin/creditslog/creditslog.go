@@ -15,7 +15,7 @@ import (
 
 // ListReq 查询资产变动列表
 type ListReq struct {
-	g.Meta `path:"/creditsLog/list" method:"get" tags:"资产变动" summary:"获取资产变动列表"`
+	g.Meta `path:"/creditsLog/list" method:"get" tags:"资金变动" summary:"获取资金变动列表"`
 	adminin.CreditsLogListInp
 }
 
@@ -26,7 +26,7 @@ type ListRes struct {
 
 // ExportReq 导出资产变动列表
 type ExportReq struct {
-	g.Meta `path:"/creditsLog/export" method:"get" tags:"资产变动" summary:"导出资产变动列表"`
+	g.Meta `path:"/creditsLog/export" method:"post" tags:"资金变动" summary:"导出资金变动列表"`
 	adminin.CreditsLogListInp
 }
 

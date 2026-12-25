@@ -14,7 +14,7 @@ import (
 
 // ListReq 查询列表
 type ListReq struct {
-	g.Meta `path:"/role/list" method:"get" tags:"角色" summary:"获取角色列表"`
+	g.Meta `path:"/role/list" method:"get" tags:"角色权限" summary:"获取角色列表"`
 	adminin.RoleListInp
 }
 
@@ -25,7 +25,7 @@ type ListRes struct {
 
 // DynamicReq 动态路由
 type DynamicReq struct {
-	g.Meta `path:"/role/dynamic" method:"get" tags:"角色" summary:"获取动态路由" description:"获取登录用户动态路由"`
+	g.Meta `path:"/role/dynamic" method:"get" tags:"角色权限" summary:"获取动态路由" description:"获取登录用户动态路由"`
 }
 
 type DynamicRes struct {
@@ -33,14 +33,14 @@ type DynamicRes struct {
 }
 
 type UpdatePermissionsReq struct {
-	g.Meta `path:"/role/updatePermissions" method:"post" tags:"角色" summary:"编辑角色菜单权限"`
+	g.Meta `path:"/role/updatePermissions" method:"post" tags:"角色权限" summary:"编辑角色菜单权限"`
 	adminin.UpdatePermissionsInp
 }
 
 type UpdatePermissionsRes struct{}
 
 type GetPermissionsReq struct {
-	g.Meta `path:"/role/getPermissions" method:"get" tags:"角色" summary:"获取指定角色权限"`
+	g.Meta `path:"/role/getPermissions" method:"get" tags:"角色权限" summary:"获取指定角色权限"`
 	adminin.GetPermissionsInp
 }
 
@@ -50,7 +50,7 @@ type GetPermissionsRes struct {
 
 // EditReq 修改/新增角色
 type EditReq struct {
-	g.Meta `path:"/role/edit" method:"post" tags:"角色" summary:"修改/新增角色"`
+	g.Meta `path:"/role/edit" method:"post" tags:"角色权限" summary:"修改/新增角色"`
 	adminin.RoleEditInp
 }
 
@@ -58,7 +58,7 @@ type EditRes struct{}
 
 // DeleteReq 删除角色
 type DeleteReq struct {
-	g.Meta `path:"/role/delete" method:"post" tags:"角色" summary:"删除角色"`
+	g.Meta `path:"/role/delete" method:"post" tags:"角色权限" summary:"删除角色"`
 	adminin.RoleDeleteInp
 }
 
@@ -66,7 +66,7 @@ type DeleteRes struct{}
 
 // DataScopeSelectReq 获取数据权限选项
 type DataScopeSelectReq struct {
-	g.Meta `path:"/role/dataScope/select" method:"get" tags:"角色" summary:"获取数据权限选项"`
+	g.Meta `path:"/role/dataScope/select" method:"get" tags:"角色权限" summary:"获取数据权限选项"`
 }
 
 type DataScopeSelectRes struct {
@@ -75,7 +75,7 @@ type DataScopeSelectRes struct {
 
 // DataScopeEditReq 修改指定角色的数据权限
 type DataScopeEditReq struct {
-	g.Meta `path:"/role/dataScope/edit" method:"post" tags:"角色" summary:"修改指定角色的数据权限"`
+	g.Meta `path:"/role/dataScope/edit" method:"post" tags:"角色权限" summary:"修改指定角色的数据权限"`
 	adminin.DataScopeEditInp
 }
 

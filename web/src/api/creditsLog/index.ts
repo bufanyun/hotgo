@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取资产变动列表
 export function List(params) {
@@ -11,7 +11,7 @@ export function List(params) {
 
 // 导出资产变动
 export function Export(params) {
-  jumpExport('/creditsLog/export', params);
+  return postExport('/creditsLog/export', params);
 }
 
 // 获取变动状态选项

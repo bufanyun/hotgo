@@ -7,6 +7,7 @@ package admin
 
 import (
 	"fmt"
+	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/os/gtime"
 	"github.com/gogf/gf/v2/util/gconv"
@@ -48,6 +49,10 @@ type MonitorHead struct {
 
 // RunInfo 运行信息
 func (c *cMonitor) RunInfo(client *websocket.Client, req *websocket.WRequest) {
+	if !service.AdminRole().Verify(client.Context(), "/monitor/runInfo", "GET") {
+		websocket.SendError(client, req.Event, gerror.New("你没有访问权限！"))
+		return
+	}
 	var (
 		meta     = service.AdminMonitor().GetMeta(client.Context())
 		mHost, _ = host.Info()
@@ -89,6 +94,10 @@ func (c *cMonitor) RunInfo(client *websocket.Client, req *websocket.WRequest) {
 
 // Trends 实时数据
 func (c *cMonitor) Trends(client *websocket.Client, req *websocket.WRequest) {
+	if !service.AdminRole().Verify(client.Context(), "/monitor/trends", "GET") {
+		websocket.SendError(client, req.Event, gerror.New("你没有访问权限！"))
+		return
+	}
 	type NetC struct {
 		Time      *gtime.Time `json:"time"`
 		BytesSent string      `json:"bytesSent"` // number of bytes sent

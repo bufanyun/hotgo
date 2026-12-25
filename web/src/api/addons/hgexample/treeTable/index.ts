@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 列表
 export function List(params) {
@@ -72,5 +72,5 @@ export function Select() {
 
 // 导出
 export function Export(params) {
-  jumpExport('/hgexample/treeTable/export', params);
+  return postExport('/hgexample/treeTable/export', params);
 }

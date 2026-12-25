@@ -23,7 +23,16 @@ import (
 	"github.com/gogf/gf/v2/os/gtime"
 	"github.com/gogf/gf/v2/text/gregex"
 	"github.com/gogf/gf/v2/text/gstr"
+	"regexp"
 )
+
+// checkGenTableName 校验代码生成使用的表名，只允许字母、数字和下划线
+func checkGenTableName(table string) error {
+	if table == "" || !regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`).MatchString(table) {
+		return gerror.New("表名称不合法")
+	}
+	return nil
+}
 
 type sSysGenCodes struct{}
 
@@ -220,14 +229,14 @@ func (s *sSysGenCodes) TableSelect(ctx context.Context, in *sysin.GenCodesTableS
 
 	// 根据数据库类型使用不同的SQL
 	if config.Type == consts.DBPgsql {
-		// PostgreSQL: 使用pg_catalog查询表和注释
+		// PostgreSQL: 使用当前 schema 查询表和注释
 		sql = `
 			SELECT 
 				c.relname as value,
 				COALESCE(obj_description(c.oid), '') as label
 			FROM pg_class c
 			JOIN pg_namespace n ON c.relnamespace = n.oid
-			WHERE n.nspname = 'public' 
+			WHERE n.nspname = current_schema()
 				AND c.relkind = 'r'
 			ORDER BY c.relname`
 	} else {
@@ -249,11 +258,13 @@ func (s *sSysGenCodes) TableSelect(ctx context.Context, in *sysin.GenCodesTableS
 
 		newValue := v.Value
 		if config.Prefix != "" {
+			if !gstr.HasPrefix(v.Value, config.Prefix) {
+				continue
+			}
 			newValue = gstr.SubStrFromEx(v.Value, config.Prefix)
 		}
 		if newValue == "" {
-			err = gerror.Newf("表名[%v]前缀必须和配置中的前缀设置[%v] 保持一致", v.Value, config.Prefix)
-			return
+			continue
 		}
 
 		// 如果是插件模块，则移除掉插件表前缀
@@ -277,6 +288,9 @@ func (s *sSysGenCodes) TableSelect(ctx context.Context, in *sysin.GenCodesTableS
 
 // ColumnSelect 表字段选项
 func (s *sSysGenCodes) ColumnSelect(ctx context.Context, in *sysin.GenCodesColumnSelectInp) (res []*sysin.GenCodesColumnSelectModel, err error) {
+	if err = checkGenTableName(in.Table); err != nil {
+		return
+	}
 	var (
 		sql    string
 		config = g.DB(in.Name).GetConfig()
@@ -292,7 +306,7 @@ func (s *sSysGenCodes) ColumnSelect(ctx context.Context, in *sysin.GenCodesColum
 			FROM pg_attribute a
 			JOIN pg_class c ON a.attrelid = c.oid
 			JOIN pg_namespace n ON c.relnamespace = n.oid
-			WHERE n.nspname = 'public' 
+			WHERE n.nspname = current_schema()
 				AND c.relname = '%s'
 				AND a.attnum > 0 
 				AND NOT a.attisdropped
@@ -321,6 +335,9 @@ func (s *sSysGenCodes) ColumnSelect(ctx context.Context, in *sysin.GenCodesColum
 
 // ColumnList 表字段列表
 func (s *sSysGenCodes) ColumnList(ctx context.Context, in *sysin.GenCodesColumnListInp) (res []*sysin.GenCodesColumnListModel, err error) {
+	if err = checkGenTableName(in.Table); err != nil {
+		return
+	}
 	return hggen.TableColumns(ctx, in)
 }
 

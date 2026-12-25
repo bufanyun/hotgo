@@ -23,6 +23,11 @@ type SysLoginLog struct {
 	ProvinceId any         // 省编码
 	CityId     any         // 市编码
 	UserAgent  any         // UA信息
+	Url        any         // 请求地址
+	Method     any         // 请求方式
+	PostData   *gjson.Json // POST数据
+	HeaderData *gjson.Json // 请求头
+	ErrorCode  any         // 错误码
 	ErrMsg     any         // 错误提示
 	Status     any         // 状态
 	CreatedAt  *gtime.Time // 创建时间

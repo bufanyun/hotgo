@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 创建充值订单
 export function Create(params) {
@@ -99,5 +99,5 @@ export function AcceptRefund(params) {
 
 // 导出充值订单
 export function Export(params) {
-  jumpExport('/order/export', params);
+  return postExport('/order/export', params);
 }

@@ -16,7 +16,7 @@ import (
 
 // ListReq 查询选项树表列表
 type ListReq struct {
-	g.Meta `path:"/optionTreeDemo/list" method:"get" tags:"选项树表" summary:"获取选项树表列表"`
+	g.Meta `path:"/optionTreeDemo/list" method:"get" tags:"生成演示" summary:"获取选项树表列表"`
 	sysin.OptionTreeDemoListInp
 }
 
@@ -27,7 +27,7 @@ type ListRes struct {
 
 // ViewReq 获取选项树表指定信息
 type ViewReq struct {
-	g.Meta `path:"/optionTreeDemo/view" method:"get" tags:"选项树表" summary:"获取选项树表指定信息"`
+	g.Meta `path:"/optionTreeDemo/view" method:"get" tags:"生成演示" summary:"获取选项树表指定信息"`
 	sysin.OptionTreeDemoViewInp
 }
 
@@ -37,7 +37,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增选项树表
 type EditReq struct {
-	g.Meta `path:"/optionTreeDemo/edit" method:"post" tags:"选项树表" summary:"修改/新增选项树表"`
+	g.Meta `path:"/optionTreeDemo/edit" method:"post" tags:"生成演示" summary:"修改/新增选项树表"`
 	sysin.OptionTreeDemoEditInp
 }
 
@@ -45,7 +45,7 @@ type EditRes struct{}
 
 // DeleteReq 删除选项树表
 type DeleteReq struct {
-	g.Meta `path:"/optionTreeDemo/delete" method:"post" tags:"选项树表" summary:"删除选项树表"`
+	g.Meta `path:"/optionTreeDemo/delete" method:"post" tags:"生成演示" summary:"删除选项树表"`
 	sysin.OptionTreeDemoDeleteInp
 }
 
@@ -53,7 +53,7 @@ type DeleteRes struct{}
 
 // MaxSortReq 获取选项树表最大排序
 type MaxSortReq struct {
-	g.Meta `path:"/optionTreeDemo/maxSort" method:"get" tags:"选项树表" summary:"获取选项树表最大排序"`
+	g.Meta `path:"/optionTreeDemo/maxSort" method:"get" tags:"生成演示" summary:"获取选项树表最大排序"`
 	sysin.OptionTreeDemoMaxSortInp
 }
 
@@ -63,7 +63,7 @@ type MaxSortRes struct {
 
 // TreeOptionReq 获取选项树表关系树选项
 type TreeOptionReq struct {
-	g.Meta `path:"/optionTreeDemo/treeOption" method:"get" tags:"选项树表" summary:"获取选项树表关系树选项"`
+	g.Meta `path:"/optionTreeDemo/treeOption" method:"get" tags:"生成演示" summary:"获取选项树表关系树选项"`
 }
 
 type TreeOptionRes []tree.Node

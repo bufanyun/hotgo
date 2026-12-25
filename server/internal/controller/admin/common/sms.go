@@ -11,6 +11,7 @@ import (
 	"hotgo/api/admin/common"
 	"hotgo/internal/consts"
 	"hotgo/internal/dao"
+	"hotgo/internal/library/captcha"
 	"hotgo/internal/library/contexts"
 	"hotgo/internal/model/entity"
 	"hotgo/internal/model/input/sysin"
@@ -62,6 +63,14 @@ func (c *cSms) SendBindSms(ctx context.Context, _ *common.SendBindSmsReq) (res *
 
 // SendSms 发送短信
 func (c *cSms) SendSms(ctx context.Context, req *common.SendSmsReq) (res *common.SendSmsRes, err error) {
+	if req.Event != consts.SmsTemplateLogin && req.Event != consts.SmsTemplateRegister {
+		err = gerror.New("事件类型无效")
+		return
+	}
+	if !captcha.Verify(req.Cid, req.ImageCode) {
+		err = gerror.New("验证码错误")
+		return
+	}
 	err = service.SysSmsLog().SendCode(ctx, &req.SendCodeInp)
 	return
 }

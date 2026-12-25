@@ -68,6 +68,7 @@ func NewClient(r *ghttp.Request, socket *websocket.Conn, firstTime uint64) (clie
 		User:          contexts.GetUser(r.Context()),
 		IP:            location.GetClientIp(r),
 		UserAgent:     r.UserAgent(),
+		context:       r.Context(),
 	}
 	return
 }

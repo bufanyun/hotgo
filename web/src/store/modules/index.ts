@@ -14,8 +14,6 @@ import user from './user';
 // @ts-ignore
 import tabsView from './tabs-view';
 // @ts-ignore
-import lockscreen from './lockscreen';
-// @ts-ignore
 import dict from './dict';
 // @ts-ignore
 import i18n from './i18n';
@@ -24,7 +22,6 @@ export default {
   asyncRoute,
   user,
   tabsView,
-  lockscreen,
   dict,
   i18n,
 };

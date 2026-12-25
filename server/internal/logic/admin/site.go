@@ -11,6 +11,7 @@ import (
 	"hotgo/internal/dao"
 	"hotgo/internal/library/cache"
 	"hotgo/internal/library/contexts"
+	"hotgo/internal/library/location"
 	"hotgo/internal/library/token"
 	"hotgo/internal/model"
 	"hotgo/internal/model/entity"
@@ -24,6 +25,7 @@ import (
 	"github.com/gogf/gf/v2/database/gdb"
 	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 	"github.com/gogf/gf/v2/os/gtime"
 	"github.com/gogf/gf/v2/util/grand"
 )
@@ -146,13 +148,17 @@ func (s *sAdminSite) Register(ctx context.Context, in *adminin.RegisterInp) (err
 // AccountLogin 账号登录
 func (s *sAdminSite) AccountLogin(ctx context.Context, in *adminin.AccountLoginInp) (res *adminin.LoginModel, err error) {
 	defer func() {
-		service.SysLoginLog().Push(ctx, &sysin.LoginLogPushInp{Response: res, Err: err})
+		service.SysLoginLog().Push(ctx, &sysin.LoginLogPushInp{Response: res, Err: err, Username: in.Username})
 		if err == nil {
 			_ = s.delLoginFailTimes(ctx, in.Username)
+			_ = s.delLoginFailTimes(ctx, s.loginIpLockTag(ctx))
 		}
 	}()
 
 	if err = s.verifyMaxFailCount(ctx, in.Username); err != nil {
+		return nil, err
+	}
+	if err = s.verifyMaxFailCount(ctx, s.loginIpLockTag(ctx)); err != nil {
 		return nil, err
 	}
 
@@ -164,6 +170,7 @@ func (s *sAdminSite) AccountLogin(ctx context.Context, in *adminin.AccountLoginI
 
 	if mb == nil {
 		_ = s.setLoginFailTimes(ctx, in.Username)
+		_ = s.setLoginFailTimes(ctx, s.loginIpLockTag(ctx))
 		err = gerror.New("用户名或密码错误")
 		return
 	}
@@ -178,6 +185,7 @@ func (s *sAdminSite) AccountLogin(ctx context.Context, in *adminin.AccountLoginI
 
 	if err = simple.CheckPassword(in.Password, mb.Salt, mb.PasswordHash); err != nil {
 		_ = s.setLoginFailTimes(ctx, in.Username)
+		_ = s.setLoginFailTimes(ctx, s.loginIpLockTag(ctx))
 		err = gerror.New("用户名或密码错误")
 		return
 	}
@@ -194,13 +202,17 @@ func (s *sAdminSite) AccountLogin(ctx context.Context, in *adminin.AccountLoginI
 // MobileLogin 手机号登录
 func (s *sAdminSite) MobileLogin(ctx context.Context, in *adminin.MobileLoginInp) (res *adminin.LoginModel, err error) {
 	defer func() {
-		service.SysLoginLog().Push(ctx, &sysin.LoginLogPushInp{Response: res, Err: err})
+		service.SysLoginLog().Push(ctx, &sysin.LoginLogPushInp{Response: res, Err: err, Username: in.Mobile})
 		if err == nil {
 			_ = s.delLoginFailTimes(ctx, in.Mobile)
+			_ = s.delLoginFailTimes(ctx, s.loginIpLockTag(ctx))
 		}
 	}()
 
 	if err = s.verifyMaxFailCount(ctx, in.Mobile); err != nil {
+		return nil, err
+	}
+	if err = s.verifyMaxFailCount(ctx, s.loginIpLockTag(ctx)); err != nil {
 		return nil, err
 	}
 
@@ -212,6 +224,7 @@ func (s *sAdminSite) MobileLogin(ctx context.Context, in *adminin.MobileLoginInp
 
 	if mb == nil {
 		_ = s.setLoginFailTimes(ctx, in.Mobile)
+		_ = s.setLoginFailTimes(ctx, s.loginIpLockTag(ctx))
 		err = gerror.New("验证码错误")
 		return
 	}
@@ -228,6 +241,7 @@ func (s *sAdminSite) MobileLogin(ctx context.Context, in *adminin.MobileLoginInp
 
 	if err != nil {
 		_ = s.setLoginFailTimes(ctx, in.Mobile)
+		_ = s.setLoginFailTimes(ctx, s.loginIpLockTag(ctx))
 		return
 	}
 
@@ -257,6 +271,9 @@ func (s *sAdminSite) getLoginFailTimes(ctx context.Context, tag string) (res *ad
 
 // setLoginFailTimes 累计一次登录失败
 func (s *sAdminSite) setLoginFailTimes(ctx context.Context, tag string) (err error) {
+	if tag == "" {
+		return
+	}
 	times, err := s.getLoginFailTimes(ctx, tag)
 	if err != nil {
 		return err
@@ -268,12 +285,31 @@ func (s *sAdminSite) setLoginFailTimes(ctx context.Context, tag string) (err err
 
 // delLoginFailTimes 登录成功后清除失败次数
 func (s *sAdminSite) delLoginFailTimes(ctx context.Context, tag string) (err error) {
+	if tag == "" {
+		return
+	}
 	_, err = cache.Instance().Remove(ctx, "loginFailLock:"+tag)
 	return
 }
 
+// loginIpLockTag 生成当前请求 IP 的登录失败锁定标识
+func (s *sAdminSite) loginIpLockTag(ctx context.Context) string {
+	r := ghttp.RequestFromCtx(ctx)
+	if r == nil {
+		return ""
+	}
+	ip := location.GetClientIp(r)
+	if ip == "" {
+		return ""
+	}
+	return "ip:" + ip
+}
+
 // verifyMaxFailCount 连续失败达到配置次数后，在锁定时间内拒绝登录
 func (s *sAdminSite) verifyMaxFailCount(ctx context.Context, tag string) (err error) {
+	if tag == "" {
+		return
+	}
 	cfg := token.GetConfig()
 	if cfg == nil || cfg.MaxLoginFailures <= 0 || cfg.LoginLockMinutes <= 0 {
 		return

@@ -43,3 +43,14 @@ func (c *cLoginLog) Delete(ctx context.Context, req *loginlog.DeleteReq) (res *l
 	err = service.SysLoginLog().Delete(ctx, &req.LoginLogDeleteInp)
 	return
 }
+
+// View 获取指定登录日志
+func (c *cLoginLog) View(ctx context.Context, req *loginlog.ViewReq) (res *loginlog.ViewRes, err error) {
+	data, err := service.SysLoginLog().View(ctx, &req.LoginLogViewInp)
+	if err != nil {
+		return
+	}
+	res = new(loginlog.ViewRes)
+	res.LoginLogViewModel = data
+	return
+}

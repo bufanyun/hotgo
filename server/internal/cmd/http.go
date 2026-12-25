@@ -27,6 +27,7 @@ var (
 		Func: func(ctx context.Context, parser *gcmd.Parser) (err error) {
 			// 初始化http服务
 			s := g.Server()
+			service.Common().BindSwaggerDoc(ctx, s)
 
 			// 初始化请求前回调
 			s.BindHookHandler("/*any", ghttp.HookBeforeServe, service.Hook().BeforeServe)

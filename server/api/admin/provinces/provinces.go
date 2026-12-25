@@ -13,7 +13,7 @@ import (
 
 // ListReq 查询列表
 type ListReq struct {
-	g.Meta `path:"/provinces/list" method:"get" tags:"省市区" summary:"获取省市区列表"`
+	g.Meta `path:"/provinces/list" method:"get" tags:"地区编码" summary:"获取地区编码列表"`
 	sysin.ProvincesListInp
 }
 
@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ViewReq 获取信息
 type ViewReq struct {
-	g.Meta `path:"/provinces/view" method:"get" tags:"省市区" summary:"获取指定信息"`
+	g.Meta `path:"/provinces/view" method:"get" tags:"地区编码" summary:"获取地区编码详情"`
 	sysin.ProvincesViewInp
 }
 
@@ -34,7 +34,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增
 type EditReq struct {
-	g.Meta `path:"/provinces/edit" method:"post" tags:"省市区" summary:"修改/新增省市区"`
+	g.Meta `path:"/provinces/edit" method:"post" tags:"地区编码" summary:"修改/新增地区编码"`
 	sysin.ProvincesEditInp
 }
 
@@ -42,7 +42,7 @@ type EditRes struct{}
 
 // DeleteReq 删除
 type DeleteReq struct {
-	g.Meta `path:"/provinces/delete" method:"post" tags:"省市区" summary:"删除省市区"`
+	g.Meta `path:"/provinces/delete" method:"post" tags:"地区编码" summary:"删除地区编码"`
 	sysin.ProvincesDeleteInp
 }
 
@@ -50,7 +50,7 @@ type DeleteRes struct{}
 
 // MaxSortReq 最大排序
 type MaxSortReq struct {
-	g.Meta `path:"/provinces/maxSort" method:"get" tags:"省市区" summary:"省市区最大排序"`
+	g.Meta `path:"/provinces/maxSort" method:"get" tags:"地区编码" summary:"地区编码最大排序"`
 	sysin.ProvincesMaxSortInp
 }
 
@@ -60,7 +60,7 @@ type MaxSortRes struct {
 
 // StatusReq 更新状态
 type StatusReq struct {
-	g.Meta `path:"/provinces/status" method:"post" tags:"省市区" summary:"更新省市区状态"`
+	g.Meta `path:"/provinces/status" method:"post" tags:"地区编码" summary:"更新地区编码状态"`
 	sysin.ProvincesStatusInp
 }
 
@@ -68,7 +68,7 @@ type StatusRes struct{}
 
 // TreeReq 关系树选项列表
 type TreeReq struct {
-	g.Meta `path:"/provinces/tree" tags:"省市区" method:"get" summary:"省市区关系树选项列表"`
+	g.Meta `path:"/provinces/tree" tags:"地区编码" method:"get" summary:"地区编码关系树选项"`
 }
 
 type TreeRes struct {
@@ -77,7 +77,7 @@ type TreeRes struct {
 
 // ChildrenListReq 获取省市区下级列表
 type ChildrenListReq struct {
-	g.Meta `path:"/provinces/childrenList" method:"get" tags:"省市区" summary:"获取省市区下级列表"`
+	g.Meta `path:"/provinces/childrenList" method:"get" tags:"地区编码" summary:"获取地区编码下级列表"`
 	sysin.ProvincesChildrenListInp
 }
 
@@ -88,7 +88,7 @@ type ChildrenListRes struct {
 
 // UniqueIdReq 地区ID是否唯一
 type UniqueIdReq struct {
-	g.Meta `path:"/provinces/uniqueId" method:"get" tags:"省市区" summary:"地区ID是否唯一"`
+	g.Meta `path:"/provinces/uniqueId" method:"get" tags:"地区编码" summary:"地区ID是否唯一"`
 	sysin.ProvincesUniqueIdInp
 }
 
@@ -98,7 +98,7 @@ type UniqueIdRes struct {
 
 // SelectReq 省市区选项
 type SelectReq struct {
-	g.Meta `path:"/provinces/select" method:"get" tags:"省市区"  summary:"省市区选项"`
+	g.Meta `path:"/provinces/select" method:"get" tags:"地区编码"  summary:"地区编码选项"`
 	sysin.ProvincesSelectInp
 }
 
@@ -108,7 +108,7 @@ type SelectRes struct {
 
 // CityLabelReq 获取指定城市标签
 type CityLabelReq struct {
-	g.Meta `path:"/provinces/cityLabel" method:"get" tags:"省市区" summary:"获取指定城市标签" `
+	g.Meta `path:"/provinces/cityLabel" method:"get" tags:"地区编码" summary:"获取指定城市标签" `
 	sysin.ProvincesCityLabelInp
 }
 

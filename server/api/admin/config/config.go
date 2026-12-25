@@ -13,7 +13,7 @@ import (
 
 // GetReq 获取指定分组的配置
 type GetReq struct {
-	g.Meta `path:"/config/get" method:"get" tags:"配置" summary:"获取指定分组的配置"`
+	g.Meta `path:"/config/get" method:"get" tags:"配置管理" summary:"获取指定分组的配置"`
 	sysin.GetConfigInp
 }
 
@@ -23,7 +23,7 @@ type GetRes struct {
 
 // UpdateReq 获取指定分组的配置
 type UpdateReq struct {
-	g.Meta `path:"/config/update" method:"post" tags:"配置" summary:"获取指定分组的配置"`
+	g.Meta `path:"/config/update" method:"post" tags:"配置管理" summary:"更新指定分组的配置"`
 	sysin.UpdateConfigInp
 }
 
@@ -32,14 +32,14 @@ type UpdateRes struct {
 
 // TypeSelectReq 数据类型选项
 type TypeSelectReq struct {
-	g.Meta `path:"/config/typeSelect" method:"get" tags:"配置" summary:"数据类型选项"`
+	g.Meta `path:"/config/typeSelect" method:"get" tags:"配置管理" summary:"数据类型选项"`
 }
 
 type TypeSelectRes []form.Select
 
 // GetCashReq 获取提现配置
 type GetCashReq struct {
-	g.Meta `path:"/config/getCash" method:"get" tags:"配置" summary:"获取提现配置"`
+	g.Meta `path:"/config/getCash" method:"get" tags:"配置管理" summary:"获取提现配置"`
 }
 
 type GetCashRes struct {

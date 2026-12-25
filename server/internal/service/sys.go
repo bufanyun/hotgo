@@ -260,6 +260,8 @@ type (
 		AnalysisLog(ctx context.Context) entity.SysLog
 		// SimplifyHeaderParams 过滤掉请求头中的大参数
 		SimplifyHeaderParams(data *gjson.Json) *gjson.Json
+		// HideSensitiveLogFields 隐藏日志中的密码、手机号、验证码等敏感字段
+		HideSensitiveLogFields(data *gjson.Json)
 		// View 获取指定请求日志信息
 		View(ctx context.Context, in *sysin.LogViewInp) (res *sysin.LogViewModel, err error)
 		// Delete 删除请求日志
@@ -276,6 +278,8 @@ type (
 		Export(ctx context.Context, in *sysin.LoginLogListInp) (err error)
 		// Delete 删除登录日志
 		Delete(ctx context.Context, in *sysin.LoginLogDeleteInp) (err error)
+		// View 获取指定登录日志
+		View(ctx context.Context, in *sysin.LoginLogViewInp) (res *sysin.LoginLogViewModel, err error)
 		// Push 推送登录日志
 		Push(ctx context.Context, in *sysin.LoginLogPushInp)
 		// RealWrite 真实写入

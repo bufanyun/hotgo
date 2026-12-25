@@ -28,6 +28,7 @@
             type="primary"
             @click="handleExport"
             class="min-left-space"
+            :loading="exportLoading"
             v-if="hasPermission(['/creditsLog/export'])"
           >
             <template #icon>
@@ -45,7 +46,6 @@
 
 <script lang="ts" setup>
   import { computed, ref } from 'vue';
-  import { useMessage } from 'naive-ui';
   import { BasicTable } from '@/components/Table';
   import { BasicForm, useForm } from '@/components/Form/index';
   import { usePermission } from '@/hooks/web/usePermission';
@@ -68,8 +68,8 @@
 
   const { hasPermission } = usePermission();
   const actionRef = ref();
-  const message = useMessage();
   const searchFormRef = ref<any>({});
+  const exportLoading = ref(false);
 
   const [register, {}] = useForm({
     gridProps: { cols: '1 s:1 m:2 l:3 xl:4 2xl:4' },
@@ -89,9 +89,14 @@
     actionRef.value.reload();
   }
 
-  function handleExport() {
-    message.loading('正在导出列表...', { duration: 1200 });
-    Export(searchFormRef.value?.formModel);
+  async function handleExport() {
+    exportLoading.value = true;
+    try {
+      await Export(searchFormRef.value?.formModel);
+    } catch {
+    } finally {
+      exportLoading.value = false;
+    }
   }
 </script>
 

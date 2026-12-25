@@ -281,9 +281,52 @@ function createAxios(opt?: Partial<CreateAxiosOptions>) {
 
 export const http = createAxios();
 
+// POST 导出并下载文件
+export function postExport(url, params) {
+  return http
+    .request(
+      {
+        url,
+        method: 'POST',
+        responseType: 'blob',
+        timeout: 0,
+        params,
+      },
+      {
+        isReturnNativeResponse: true,
+        isTransformResponse: false,
+      }
+    )
+    .then(async (res) => {
+      const blob: Blob = res.data;
+      const type = String(res.headers?.['content-type'] || blob.type || '');
+      if (type.includes('application/json')) {
+        const text = await blob.text();
+        let message = '';
+        try {
+          message = JSON.parse(text)?.message || '';
+        } catch {
+          message = '';
+        }
+        window['$message']?.error(message || '导出失败');
+        return Promise.reject(new Error(message || '导出失败'));
+      }
+      const disposition = String(res.headers?.['content-disposition'] || '');
+      const matched = disposition.match(/filename=([^;]+)/i);
+      const fileName = matched?.[1]
+        ? decodeURIComponent(matched[1].replace(/"/g, '').trim())
+        : 'export.xlsx';
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+}
+
 // 导出
 export const jumpExport = function (url, params) {
-  jump(url, params);
+  return postExport(url, params);
 };
 
 // 跳转

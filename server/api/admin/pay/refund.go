@@ -15,7 +15,7 @@ import (
 
 // RefundListReq 查询交易退款列表
 type RefundListReq struct {
-	g.Meta `path:"/payRefund/list" method:"get" tags:"交易退款" summary:"获取交易退款列表"`
+	g.Meta `path:"/payRefund/list" method:"get" tags:"充值订单" summary:"获取交易退款列表"`
 	payin.PayRefundListInp
 }
 
@@ -26,7 +26,7 @@ type RefundListRes struct {
 
 // RefundExportReq 导出交易退款列表
 type RefundExportReq struct {
-	g.Meta `path:"/payRefund/export" method:"get" tags:"交易退款" summary:"导出交易退款列表"`
+	g.Meta `path:"/payRefund/export" method:"post" tags:"充值订单" summary:"导出交易退款列表"`
 	payin.PayRefundListInp
 }
 

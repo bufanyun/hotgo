@@ -13,7 +13,7 @@ import (
 
 // ListReq 查询列表
 type ListReq struct {
-	g.Meta `path:"/notice/list" method:"get" tags:"公告" summary:"获取公告列表"`
+	g.Meta `path:"/notice/list" method:"get" tags:"通知公告" summary:"获取通知公告列表"`
 	adminin.NoticeListInp
 }
 
@@ -24,7 +24,7 @@ type ListRes struct {
 
 // ViewReq 获取指定信息
 type ViewReq struct {
-	g.Meta `path:"/notice/view" method:"get" tags:"公告" summary:"获取指定信息"`
+	g.Meta `path:"/notice/view" method:"get" tags:"通知公告" summary:"获取通知公告详情"`
 	adminin.NoticeViewInp
 }
 
@@ -34,7 +34,7 @@ type ViewRes struct {
 
 // EditReq 修改/新增字典数据
 type EditReq struct {
-	g.Meta `path:"/notice/edit" method:"post" tags:"公告" summary:"修改/新增公告"`
+	g.Meta `path:"/notice/edit" method:"post" tags:"通知公告" summary:"修改/新增通知公告"`
 	adminin.NoticeEditInp
 }
 
@@ -42,7 +42,7 @@ type EditRes struct{}
 
 // DeleteReq 删除字典类型
 type DeleteReq struct {
-	g.Meta `path:"/notice/delete" method:"post" tags:"公告" summary:"删除公告"`
+	g.Meta `path:"/notice/delete" method:"post" tags:"通知公告" summary:"删除通知公告"`
 	adminin.NoticeDeleteInp
 }
 
@@ -50,7 +50,7 @@ type DeleteRes struct{}
 
 // MaxSortReq 最大排序
 type MaxSortReq struct {
-	g.Meta `path:"/notice/maxSort" method:"get" tags:"公告" summary:"公告最大排序"`
+	g.Meta `path:"/notice/maxSort" method:"get" tags:"通知公告" summary:"通知公告最大排序"`
 	adminin.NoticeMaxSortInp
 }
 
@@ -60,7 +60,7 @@ type MaxSortRes struct {
 
 // StatusReq 更新公告状态
 type StatusReq struct {
-	g.Meta `path:"/notice/status" method:"post" tags:"公告" summary:"更新公告状态"`
+	g.Meta `path:"/notice/status" method:"post" tags:"通知公告" summary:"更新通知公告状态"`
 	adminin.NoticeStatusInp
 }
 
@@ -68,7 +68,7 @@ type StatusRes struct{}
 
 // EditNotifyReq 修改/新增通知
 type EditNotifyReq struct {
-	g.Meta `path:"/notice/editNotify" method:"post" tags:"公告" summary:"修改/新增通知"`
+	g.Meta `path:"/notice/editNotify" method:"post" tags:"通知公告" summary:"修改/新增通知"`
 	adminin.NoticeEditInp
 }
 
@@ -76,7 +76,7 @@ type EditNotifyRes struct{}
 
 // EditNoticeReq 修改/新增公告
 type EditNoticeReq struct {
-	g.Meta `path:"/notice/editNotice" method:"post" tags:"公告" summary:"修改/新增公告"`
+	g.Meta `path:"/notice/editNotice" method:"post" tags:"通知公告" summary:"修改/新增公告"`
 	adminin.NoticeEditInp
 }
 
@@ -84,7 +84,7 @@ type EditNoticeRes struct{}
 
 // EditLetterReq 修改/新增公告
 type EditLetterReq struct {
-	g.Meta `path:"/notice/editLetter" method:"post" tags:"公告" summary:"修改/新增私信"`
+	g.Meta `path:"/notice/editLetter" method:"post" tags:"通知公告" summary:"修改/新增私信"`
 	adminin.NoticeEditInp
 }
 
@@ -92,7 +92,7 @@ type EditLetterRes struct{}
 
 // PullMessagesReq 拉取我的消息
 type PullMessagesReq struct {
-	g.Meta `path:"/notice/pullMessages" method:"get" tags:"公告" summary:"拉取我的消息"`
+	g.Meta `path:"/notice/pullMessages" method:"get" tags:"通知公告" summary:"拉取我的消息"`
 	adminin.PullMessagesInp
 }
 
@@ -102,7 +102,7 @@ type PullMessagesRes struct {
 
 // ReadAllReq 全部已读
 type ReadAllReq struct {
-	g.Meta `path:"/notice/readAll" method:"post" tags:"公告" summary:"全部已读"`
+	g.Meta `path:"/notice/readAll" method:"post" tags:"通知公告" summary:"全部已读"`
 	adminin.NoticeReadAllInp
 }
 
@@ -111,14 +111,14 @@ type ReadAllRes struct {
 
 // UpReadReq 更新已读
 type UpReadReq struct {
-	g.Meta `path:"/notice/upRead" method:"post" tags:"公告" summary:"更新已读"`
+	g.Meta `path:"/notice/upRead" method:"post" tags:"通知公告" summary:"更新已读"`
 	adminin.NoticeUpReadInp
 }
 type UpReadRes struct{}
 
 // MessageListReq 我的消息列表
 type MessageListReq struct {
-	g.Meta `path:"/notice/messageList" method:"get" tags:"公告" summary:"我的消息列表"`
+	g.Meta `path:"/notice/messageList" method:"get" tags:"通知公告" summary:"我的消息列表"`
 	adminin.NoticeMessageListInp
 }
 

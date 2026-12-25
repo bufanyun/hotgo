@@ -7,10 +7,10 @@
     </p>
     <p align="center">
         <a href="https://goframe.org/pages/viewpage.action?pageId=1114119" target="_blank">
-	        <img src="https://img.shields.io/badge/goframe-2.10.3-green" alt="goframe">
+	        <img src="https://img.shields.io/badge/goframe-2.10.7-green" alt="goframe">
 	    </a>
 	    <a href="https://v3.vuejs.org/" target="_blank">
-	        <img src="https://img.shields.io/badge/vue.js-vue3.5-green" alt="vue">
+	        <img src="https://img.shields.io/badge/vue.js-vue3.5.48-green" alt="vue">
 	    </a>
 	    <a href="https://www.naiveui.com" target="_blank">
 	        <img src="https://img.shields.io/badge/naiveui-%3E2.45.3-blue" alt="naiveui">

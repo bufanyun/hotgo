@@ -1,4 +1,4 @@
-import { http, jumpExport } from '@/utils/http/axios';
+import { http, postExport } from '@/utils/http/axios';
 
 // 获取服务许可证列表
 export function List(params) {
@@ -56,5 +56,5 @@ export function AssignRouter(params) {
 
 // 导出服务许可证
 export function Export(params) {
-  jumpExport('/serveLicense/export', params);
+  return postExport('/serveLicense/export', params);
 }
