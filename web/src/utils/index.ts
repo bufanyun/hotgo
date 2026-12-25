@@ -14,7 +14,8 @@ import {
 } from 'naive-ui';
 import { EllipsisHorizontalCircleOutline } from '@vicons/ionicons5';
 import { PageEnum } from '@/enums/pageEnum';
-import { isArray, isJsonString, isNullObject, isObject } from './is/index';
+import { isArray, isJsonString, isNullObject } from './is/index';
+import { deepMerge } from './deepMerge';
 import { cloneDeep } from 'lodash-es';
 import { VNode } from 'vue';
 import { DictType, useDictStore } from '@/store/modules/dict';
@@ -381,13 +382,7 @@ export function getDynamicProps<T, U>(props: T): Partial<U> {
   return ret as Partial<U>;
 }
 
-export function deepMerge<T = any>(src: any = {}, target: any = {}): T {
-  let key: string;
-  for (key in target) {
-    src[key] = isObject(src[key]) ? deepMerge(src[key], target[key]) : (src[key] = target[key]);
-  }
-  return src;
-}
+export { deepMerge };
 
 /**
  * Sums the passed percentage to the R, G or B of a HEX color

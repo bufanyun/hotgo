@@ -8,7 +8,7 @@ import { ContentTypeEnum, RequestEnum, ResultEnum } from '@/enums/httpEnum';
 import { PageEnum } from '@/enums/pageEnum';
 import { useGlobSetting } from '@/hooks/setting';
 import { isString, isUrl } from '@/utils/is/';
-import { deepMerge } from '@/utils';
+import { deepMerge } from '@/utils/deepMerge';
 import { setObjToUrlParams } from '@/utils/urlUtils';
 import { CreateAxiosOptions, RequestOptions, Result } from './types';
 import { useUserStoreWidthOut } from '@/store/modules/user';
