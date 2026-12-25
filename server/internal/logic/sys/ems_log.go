@@ -221,11 +221,7 @@ func (s *sSysEmsLog) newView(ctx context.Context, in *sysin.SendEmsInp, config *
 	)
 
 	loc, err := location.GetLocation(ctx, ip)
-	if err != nil {
-		return
-	}
-
-	if loc == nil {
+	if err != nil || loc == nil {
 		loc = new(location.IpLocationData)
 	}
 

@@ -8,14 +8,6 @@ package sys
 import (
 	"context"
 	"fmt"
-	"github.com/gogf/gf/v2/database/gdb"
-	"github.com/gogf/gf/v2/encoding/gjson"
-	"github.com/gogf/gf/v2/errors/gerror"
-	"github.com/gogf/gf/v2/frame/g"
-	"github.com/gogf/gf/v2/net/ghttp"
-	"github.com/gogf/gf/v2/os/gctx"
-	"github.com/gogf/gf/v2/os/gtime"
-	"github.com/gogf/gf/v2/util/gconv"
 	"hotgo/internal/consts"
 	"hotgo/internal/dao"
 	"hotgo/internal/library/contexts"
@@ -24,13 +16,22 @@ import (
 	"hotgo/internal/library/location"
 	"hotgo/internal/library/queue"
 	"hotgo/internal/model/entity"
-	"hotgo/internal/model/input/adminin"
 	"hotgo/internal/model/input/form"
 	"hotgo/internal/model/input/sysin"
 	"hotgo/internal/service"
 	"hotgo/utility/convert"
 	"hotgo/utility/excel"
+	"hotgo/utility/simple"
 	"hotgo/utility/useragent"
+
+	"github.com/gogf/gf/v2/database/gdb"
+	"github.com/gogf/gf/v2/encoding/gjson"
+	"github.com/gogf/gf/v2/errors/gerror"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/gtime"
+	"github.com/gogf/gf/v2/util/gconv"
 )
 
 type sSysLoginLog struct{}
@@ -134,10 +135,10 @@ func (s *sSysLoginLog) Delete(ctx context.Context, in *sysin.LoginLogDeleteInp) 
 	return
 }
 
-// Push 推送登录日志
+// Push 推送登录日志。
 func (s *sSysLoginLog) Push(ctx context.Context, in *sysin.LoginLogPushInp) {
-	if in.Response == nil {
-		in.Response = new(adminin.LoginModel)
+	if in == nil {
+		in = new(sysin.LoginLogPushInp)
 	}
 
 	r := ghttp.RequestFromCtx(ctx)
@@ -146,45 +147,64 @@ func (s *sSysLoginLog) Push(ctx context.Context, in *sysin.LoginLogPushInp) {
 		return
 	}
 
-	clientIp := location.GetClientIp(r)
-	ipData, err := location.GetLocation(ctx, clientIp)
-	if err != nil {
-		g.Log().Debugf(ctx, "location.GetLocation clientIp:%v, err:%+v", clientIp, err)
+	// 请求结束后上下文和 Request 可能失效，先把写日志需要的数据拷出来
+	snapshot := sysin.LoginLogSnapshot{
+		ReqId:      gctx.CtxId(ctx),
+		Username:   in.Username,
+		Err:        in.Err,
+		ClientIp:   location.GetClientIp(r),
+		UserAgent:  r.UserAgent(),
+		Url:        r.URL.Path,
+		Method:     r.Method,
+		PostData:   loginLogPostData(ctx, r),
+		HeaderData: loginLogHeaderData(r),
+		LoginAt:    gtime.Now(),
+	}
+	if in.Response != nil {
+		copied := *in.Response
+		copied.Token = ""
+		snapshot.Response = &copied
 	}
 
-	if ipData == nil {
+	asyncCtx := gctx.NeverDone(ctx)
+	simple.SafeGo(asyncCtx, func(ctx context.Context) {
+		s.pushLoginLog(ctx, snapshot)
+	})
+}
+
+func (s *sSysLoginLog) pushLoginLog(ctx context.Context, snapshot sysin.LoginLogSnapshot) {
+	ipData, err := location.GetLocation(ctx, snapshot.ClientIp)
+	if err != nil || ipData == nil {
 		ipData = new(location.IpLocationData)
 	}
 
 	var models entity.SysLoginLog
-	models.ReqId = gctx.CtxId(ctx)
-	models.MemberId = in.Response.Id
-	models.Username = in.Response.Username
-	if models.Username == "" {
-		models.Username = in.Username
-	}
-	models.LoginAt = gtime.Now()
-	models.LoginIp = clientIp
-	models.UserAgent = r.UserAgent()
+	models.ReqId = snapshot.ReqId
+	models.Username = snapshot.Username
+	models.LoginAt = snapshot.LoginAt
+	models.LoginIp = snapshot.ClientIp
+	models.UserAgent = snapshot.UserAgent
 	models.ProvinceId = ipData.ProvinceCode
 	models.CityId = ipData.CityCode
 	models.Status = consts.StatusEnabled
-	models.Url = r.URL.Path
-	models.Method = r.Method
-	models.PostData = loginLogPostData(ctx, r)
-	models.HeaderData = loginLogHeaderData(r)
+	models.Url = snapshot.Url
+	models.Method = snapshot.Method
+	models.PostData = snapshot.PostData
+	models.HeaderData = snapshot.HeaderData
+	models.Response = gjson.New(consts.NilJsonToString)
 
-	if in.Err != nil {
-		models.Status = consts.StatusDisable
-		models.ErrMsg = in.Err.Error()
-		models.ErrorCode = -1
+	if snapshot.Response != nil {
+		models.MemberId = snapshot.Response.Id
+		if snapshot.Response.Username != "" {
+			models.Username = snapshot.Response.Username
+		}
+		models.Response = gjson.New(snapshot.Response)
 	}
 
-	models.Response = gjson.New(consts.NilJsonToString)
-	if in.Response != nil {
-		copied := *in.Response
-		copied.Token = ""
-		models.Response = gjson.New(copied)
+	if snapshot.Err != nil {
+		models.Status = consts.StatusDisable
+		models.ErrMsg = snapshot.Err.Error()
+		models.ErrorCode = -1
 	}
 
 	if err = queue.Push(consts.QueueLoginLogTopic, models); err != nil {

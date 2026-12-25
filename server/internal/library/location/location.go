@@ -58,7 +58,7 @@ var (
 
 // WhoisLocation 通过Whois接口查询IP归属地
 func WhoisLocation(ctx context.Context, ip string, retry ...int64) (*IpLocationData, error) {
-	response, err := g.Client().Timeout(10*time.Second).Get(ctx, whoisApi+ip)
+	response, err := g.Client().Timeout(5*time.Second).Get(ctx, whoisApi+ip)
 	if err != nil {
 		return nil, err
 	}
@@ -135,13 +135,6 @@ func GetLocation(ctx context.Context, ip string) (data *IpLocationData, err erro
 		return cache.GetIpCache(ip)
 	}
 
-	cache.Lock()
-	defer cache.Unlock()
-
-	if cache.Contains(ip) {
-		return cache.GetIpCache(ip)
-	}
-
 	mode := g.Cfg().MustGet(ctx, "system.ipMethod", "cz88").String()
 	switch mode {
 	case "whois":
@@ -149,17 +142,25 @@ func GetLocation(ctx context.Context, ip string) (data *IpLocationData, err erro
 	default:
 		data, err = Cz88Find(ctx, ip)
 	}
-
-	if err == nil && data != nil {
-		cache.SetIpCache(ip, data)
+	if err != nil || data == nil {
+		// 归属地查询失败不影响业务，按空值继续
+		g.Log().Debugf(ctx, "location.GetLocation clientIp:%v, err:%+v", ip, err)
+		return &IpLocationData{Ip: ip}, nil
 	}
+
+	cache.Lock()
+	defer cache.Unlock()
+	if cache.Contains(ip) {
+		return cache.GetIpCache(ip)
+	}
+	cache.SetIpCache(ip, data)
 	return
 }
 
 // GetPublicIP 获取公网IP
 func GetPublicIP(ctx context.Context) (ip string, err error) {
 	var data *WhoisRegionData
-	err = g.Client().Timeout(10*time.Second).GetVar(ctx, whoisApi).Scan(&data)
+	err = g.Client().Timeout(5*time.Second).GetVar(ctx, whoisApi).Scan(&data)
 	if err != nil {
 		g.Log().Info(ctx, "GetPublicIP fail, alternatives are being tried.")
 		return GetPublicIP2()
@@ -173,7 +174,7 @@ func GetPublicIP(ctx context.Context) (ip string, err error) {
 }
 
 func GetPublicIP2() (ip string, err error) {
-	client := &http.Client{Timeout: 10 * time.Second}
+	client := &http.Client{Timeout: 5 * time.Second}
 	response, err := client.Get(dyndns)
 	if err != nil {
 		return

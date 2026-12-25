@@ -17,9 +17,6 @@ import (
 	"strings"
 )
 
-// 忽略的请求方式
-var ignoredRequestMethods = []string{"HEAD", "PRI"}
-
 // accessLog 访问日志
 func (s *sHook) accessLog(r *ghttp.Request) {
 	if s.isIgnoredRequest(r) {
@@ -45,12 +42,29 @@ func (s *sHook) accessLog(r *ghttp.Request) {
 
 // isIgnoredRequest 是否忽略请求
 func (s *sHook) isIgnoredRequest(r *ghttp.Request) bool {
-	if r.IsFileRequest() {
+	if r.IsFileRequest() || isFrontendAsset(r.URL.Path) {
 		return true
 	}
 
-	if gstr.InArray(ignoredRequestMethods, strings.ToUpper(r.Method)) {
+	if gstr.InArray([]string{"HEAD", "PRI"}, strings.ToUpper(r.Method)) {
 		return true
+	}
+	return false
+}
+
+// isFrontendAsset 判断是否为前端静态资源。文件存在时由静态服务处理，文件缺失时仍会进入动态路由。
+func isFrontendAsset(path string) bool {
+	path = strings.ToLower(path)
+	if strings.Contains(path, "/assets/") {
+		return true
+	}
+	for _, ext := range []string{
+		".js", ".css", ".map", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico",
+		".webp", ".woff", ".woff2", ".ttf", ".eot", ".otf",
+	} {
+		if strings.HasSuffix(path, ext) {
+			return true
+		}
 	}
 	return false
 }
